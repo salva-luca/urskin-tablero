@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Urskin · Propuesta de tienda</title>
+<link rel="icon" href="img/iso-verde.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--az:#111a39;--crema:#f7f4ec;--sat:#303ccb;--cel:#b0c2fd;--gris:#e3e9ec;--txt:#111111;--ver:#d5ff96;--foto:#f4f0e7;--soft:#555b6e;--line:#dcdcd4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--crema);color:var(--txt);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--sat);outline-offset:3px}
+h1,h2,h3{font-weight:600;letter-spacing:-.025em;line-height:1.05;margin:0}
+p{margin:0}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+.mini{font:500 12px/1.2 Manrope,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.num{font-family:Manrope,sans-serif;font-weight:300}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;padding:15px 26px;min-height:50px;font-weight:700;font-size:15.5px;text-decoration:none;transition:transform .15s,filter .15s}
+.btn:hover{filter:brightness(1.12)}.btn:active{transform:scale(.98)}
+.b-sat{background:var(--sat);color:var(--crema)}
+.b-crema{background:var(--crema);color:var(--az)}
+.b-line{border:1.5px solid currentColor}
+.trama{background-image:url(img/trama.svg);background-size:430px auto}
+.ic{display:inline-block;width:46px;height:46px;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+
+/* barra y encabezado (Ipanema: barra de anuncio + encabezado) */
+.anuncio{background:var(--sat);color:var(--crema);text-align:center;font:500 12.5px/1 Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:11px 12px}
+.anuncio b{color:var(--ver);font-weight:600}
+header.top{background:var(--az);color:var(--crema);position:sticky;top:0;z-index:20}
+.hd{display:flex;align-items:center;gap:28px;height:76px}
+.hd .logo img{height:30px}
+.nav{display:flex;gap:26px;margin-left:12px}
+.nav a{text-decoration:none;font-weight:500;font-size:15px;opacity:.85;padding:8px 0;border-bottom:2px solid transparent}
+.nav a:hover,.nav a[aria-current]{opacity:1;border-bottom-color:var(--ver)}
+.hd .acc{margin-left:auto;display:flex;gap:6px;align-items:center}
+.hd .acc button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+.hd .acc button:hover{background:rgba(247,244,236,.1)}
+.cart{position:relative}
+.cart i{position:absolute;top:4px;right:2px;min-width:18px;height:18px;border-radius:9px;background:var(--ver);color:var(--az);font:700 11px/18px Manrope,sans-serif;font-style:normal;text-align:center;padding:0 4px}
+.cart i:empty{display:none}
+.burger{display:none}
+@media(max-width:900px){.nav{display:none}.burger{display:grid!important}.hd{gap:10px}.hd .logo{margin-right:auto}}
+.menu-m{display:none;background:var(--az);color:var(--crema);padding:8px 0 22px}
+.menu-m.on{display:block}
+.menu-m a{display:block;text-decoration:none;font-size:20px;font-weight:600;padding:12px 0;border-top:1px solid rgba(247,244,236,.12)}
+
+/* hero (Ipanema: carrusel de imágenes, 1 slide) */
+.hero{background:var(--az);color:var(--crema);position:relative;overflow:hidden}
+.hero .g{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center;min-height:clamp(560px,74vh,720px);padding-top:48px;padding-bottom:48px}
+.hero .trama{position:absolute;inset:0;opacity:.22;pointer-events:none}
+.hero h1{font-size:clamp(46px,6.6vw,92px);max-width:11ch}
+.hero h1 em{font-style:normal;color:var(--ver)}
+.hero p.sub{font-size:clamp(17px,1.5vw,20px);max-width:34ch;margin-top:22px;color:#dfe3ee}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.hero .mini{color:var(--cel)}
+.fotos{position:relative;height:clamp(380px,46vw,600px)}
+.fotos figure{position:absolute;margin:0;border-radius:28px;overflow:hidden;background:var(--foto);box-shadow:0 30px 60px -20px rgba(0,0,0,.55)}
+.fotos figure img{width:100%;height:100%;object-fit:cover}
+.fotos .f1{width:58%;aspect-ratio:1;left:0;top:6%}
+.fotos .f2{width:44%;aspect-ratio:1;right:0;top:0}
+.fotos .f3{width:40%;aspect-ratio:1;right:6%;bottom:0}
+.fotos .sello{position:absolute;left:44%;bottom:4%;width:118px;height:118px;border-radius:50%;background:var(--ver);color:var(--az);display:grid;place-items:center;text-align:center;font:600 12px/1.25 Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;transform:rotate(-8deg);padding:12px}
+.fotos .sello b{display:block;font:300 34px/1 Manrope,sans-serif;letter-spacing:0}
+@media(max-width:900px){.hero .g{grid-template-columns:1fr;min-height:0;padding-top:40px}.fotos{height:auto;aspect-ratio:1/.95}}
+
+/* secciones */
+section.s{padding:clamp(64px,8vw,112px) 0}
+.sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 40px;margin-bottom:clamp(28px,4vw,48px)}
+.sh h2{font-size:clamp(34px,4.4vw,58px);max-width:16ch}
+.sh p{max-width:46ch;color:var(--soft);font-size:17px}
+.sh .mini{color:var(--sat);display:block;margin-bottom:14px}
+
+/* un paso */
+.paso{background:var(--gris)}
+.eq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto minmax(0,1.25fr);gap:14px;align-items:stretch}
+.eq .old{background:var(--crema);border-radius:22px;padding:24px 20px;display:flex;flex-direction:column;justify-content:space-between;min-height:170px;position:relative}
+.eq .old .num{font-size:40px;color:#9aa0b0}
+.eq .old b{font-size:19px;font-weight:600;color:#8a8f9e;text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--sat)}
+.eq .igual{display:grid;place-items:center;font:300 52px Manrope,sans-serif;color:var(--sat);padding:0 6px}
+.eq .new{background:var(--sat);color:var(--crema);border-radius:22px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;min-height:170px}
+.eq .new b{font-size:clamp(24px,2.4vw,32px);font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.eq .new .mini{color:var(--ver)}
+@media(max-width:900px){.eq{grid-template-columns:repeat(3,minmax(0,1fr))}.eq .igual{grid-column:1/-1;padding:0;font-size:40px;line-height:1}.eq .new{grid-column:1/-1}.eq .old{min-height:120px;padding:16px}.eq .old b{font-size:15px}.eq .old .num{font-size:28px}}
+.uso{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.uso div{border:1.5px solid var(--az);border-radius:22px;padding:22px 24px;display:flex;gap:18px;align-items:flex-start}
+.uso .num{flex:none;min-width:52px}
+.uso .num{font-size:44px;line-height:.9;color:var(--sat)}
+.uso b{display:block;font-size:18px}.uso span{color:var(--soft);font-size:15px}
+@media(max-width:760px){.uso{grid-template-columns:1fr}}
+
+/* necesidades (Ipanema: banners de categoría) */
+.nec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.nec a{border-radius:26px;padding:22px;text-decoration:none;display:flex;flex-direction:column;min-height:330px;position:relative;overflow:hidden;transition:transform .2s}
+.nec a:hover{transform:translateY(-4px)}
+.nec a .mini{opacity:.8}
+.nec a h3{font-size:clamp(26px,2.4vw,34px);margin-top:10px}
+.nec a p{font-size:15px;margin-top:8px;max-width:24ch;opacity:.9}
+.nec a img{width:58%;aspect-ratio:1;object-fit:cover;border-radius:18px;margin-top:auto;align-self:flex-end;order:2}
+.nec a .go{position:absolute;left:22px;bottom:22px;font-weight:700;font-size:14px}
+.n-hid{background:var(--cel);color:var(--az)}
+.n-cal{background:var(--ver);color:var(--az)}
+.n-vit{background:var(--sat);color:var(--crema)}
+.n-lab{background:var(--az);color:var(--crema)}
+@media(max-width:1000px){.nec{grid-template-columns:repeat(2,minmax(0,1fr))}.nec a{min-height:280px}}
+@media(max-width:520px){.nec{grid-template-columns:1fr}.nec a{min-height:0;flex-direction:row;align-items:center;gap:16px;padding:14px}.nec a img{width:92px;margin:0;order:-1;flex:none}.nec a .go{display:none}.nec a h3{margin-top:4px;font-size:24px}.nec a p{font-size:14px}}
+
+/* productos (Ipanema: productos destacados / grilla) */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,26px)}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{display:flex;flex-direction:column;gap:6px;text-decoration:none}
+.card .ph{position:relative;border-radius:24px;overflow:hidden;background:var(--foto);aspect-ratio:1}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .ph img{transform:scale(1.04)}
+.card .tg{position:absolute;left:14px;top:14px;border-radius:99px;padding:6px 12px;font:600 11px/1 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;background:var(--crema);color:var(--az)}
+.card .mini{color:var(--soft);margin-top:12px;font-size:11px}
+.card h3{font-size:clamp(18px,1.6vw,22px);letter-spacing:-.015em}
+.card p{font-size:14.5px;color:var(--soft)}
+.card .pr{display:flex;align-items:baseline;gap:10px;margin-top:4px;flex-wrap:wrap}
+.card .pr b{font:500 20px Manrope,sans-serif}
+.card .pr span{font-size:13px;color:var(--sat);font-weight:600}
+.add{margin-top:8px;align-self:flex-start;border:1.5px solid var(--az);border-radius:99px;padding:10px 18px;font-weight:700;font-size:14px;min-height:44px}
+.add:hover{background:var(--az);color:var(--crema)}
+@media(max-width:520px){.card h3{font-size:16px}.card p{display:none}.card .pr b{font-size:16px}.add{padding:8px 12px;font-size:13px}}
+
+/* valores (Ipanema: íconos informativos) */
+.val{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+.val div{border-top:1.5px solid var(--az);padding-top:22px}
+.val .ic{color:var(--sat);width:52px;height:52px}
+.val h3{font-size:22px;margin-top:18px}
+.val p{color:var(--soft);font-size:15px;margin-top:8px}
+@media(max-width:900px){.val{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* frase (Ipanema: imagen + texto, a todo el ancho) */
+.frase{background:var(--az);color:var(--crema);position:relative;overflow:hidden}
+.frase .trama{position:absolute;inset:0;opacity:.3}
+.frase .kr{position:absolute;right:-30px;bottom:-20px;width:min(560px,50vw);opacity:.09}
+@media(max-width:900px){.frase .kr{display:none}}
+.frase blockquote{position:relative;margin:0;font-size:clamp(34px,5vw,72px);font-weight:600;letter-spacing:-.03em;line-height:1.04;max-width:15ch}
+.frase blockquote em{font-style:normal;color:var(--ver)}
+.frase .mini{color:var(--cel);position:relative;display:block;margin-bottom:22px}
+
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px}
+@media(max-width:900px){.faq{grid-template-columns:1fr}}
+details{border-top:1.5px solid var(--az)}
+details:last-child{border-bottom:1.5px solid var(--az)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:22px 0;font-weight:600;font-size:18px;min-height:56px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:300 30px/1 Manrope,sans-serif;color:var(--sat);transition:transform .2s}
+details[open] summary:after{transform:rotate(45deg)}
+details p{padding:0 0 22px;color:var(--soft);max-width:60ch}
+
+/* info de compra */
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.info div{background:var(--gris);border-radius:22px;padding:22px 24px}
+.info b{display:block;font-size:17px}.info span{color:var(--soft);font-size:14.5px}
+@media(max-width:760px){.info{grid-template-columns:1fr}}
+
+footer{background:var(--az);color:var(--crema);padding:64px 0 30px}
+.ft{display:grid;grid-template-columns:1.3fr repeat(3,minmax(0,1fr));gap:36px}
+@media(max-width:900px){.ft{grid-template-columns:1fr 1fr}}
+footer img{height:30px}
+footer h4{font:500 12px Manrope,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--cel);margin:0 0 14px}
+footer a{display:block;text-decoration:none;opacity:.85;padding:5px 0;font-size:15px}
+footer a:hover{opacity:1}
+.news{display:flex;gap:8px;margin-top:18px;max-width:360px}
+.news input{flex:1;border-radius:99px;border:1.5px solid rgba(247,244,236,.35);background:transparent;color:var(--crema);padding:12px 18px;font:inherit;min-height:48px}
+.news input::placeholder{color:#aab}
+.legal{border-top:1px solid rgba(247,244,236,.15);margin-top:44px;padding-top:22px;display:flex;flex-wrap:wrap;gap:12px 26px;font-size:13.5px;opacity:.85}
+.legal a{display:inline;padding:0;font-size:13.5px;text-decoration:underline}
+.arrep{background:var(--ver);color:var(--az)!important;border-radius:99px;padding:6px 14px!important;text-decoration:none!important;font-weight:700;opacity:1!important}
+
+/* catálogo */
+.cab{background:var(--az);color:var(--crema);padding:clamp(44px,6vw,80px) 0 clamp(30px,4vw,44px)}
+.cab h1{font-size:clamp(40px,5.6vw,76px)}
+.cab p{color:#dfe3ee;margin-top:12px;max-width:52ch;font-size:17px}
+.miga{font:500 12px Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--cel);margin-bottom:18px}
+.miga a{text-decoration:none}
+.fil{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.fil button{border:1.5px solid rgba(247,244,236,.4);border-radius:99px;padding:10px 18px;font-weight:600;font-size:14.5px;min-height:44px}
+.fil button[aria-pressed=true]{background:var(--crema);color:var(--az);border-color:var(--crema)}
+
+/* ficha */
+.fi{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);padding-top:clamp(28px,4vw,48px);padding-bottom:clamp(50px,6vw,90px)}
+@media(max-width:900px){.fi{grid-template-columns:1fr}}
+.gal{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-self:start;position:sticky;top:100px}
+@media(max-width:900px){.gal{position:static;grid-template-columns:1fr}.gal .th{order:2;flex-direction:row}}
+.gal .th{display:flex;flex-direction:column;gap:10px}
+.gal .th button{width:84px;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--foto);border:2px solid transparent;padding:0}
+.gal .th button[aria-current]{border-color:var(--az)}
+.gal .th button img{width:100%;height:100%;object-fit:cover}
+.gal .th .ph{display:grid;place-items:center;font:600 10px/1.2 Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#8b8f9c;border:1.5px dashed #c4c6c0;background:transparent;text-align:center;padding:6px}
+.gal .big{border-radius:28px;overflow:hidden;background:var(--foto);aspect-ratio:1}
+.gal .big img{width:100%;height:100%;object-fit:cover}
+.gal .big .vacia{width:100%;height:100%;display:grid;place-items:center;text-align:center;color:#8b8f9c;font-size:15px;padding:30px;border:2px dashed #c4c6c0;border-radius:28px}
+.dat .mini{color:var(--sat)}
+.dat h1{font-size:clamp(34px,4vw,54px);margin-top:12px}
+.dat .tipo{font-size:18px;color:var(--soft);margin-top:10px}
+.dat .uno{font-size:20px;font-weight:500;margin-top:22px;max-width:34ch;line-height:1.4}
+.precio{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-top:26px;padding-top:22px;border-top:1.5px solid var(--az)}
+.precio b{font:400 38px/1 Manrope,sans-serif;letter-spacing:-.02em}
+.precio span{font-size:15px;color:var(--soft)}
+.precio .tr{width:100%;color:var(--sat);font-weight:600;font-size:15px}
+.comprar{display:flex;gap:10px;margin-top:22px}
+.cant{display:flex;align-items:center;border:1.5px solid var(--az);border-radius:99px}
+.cant button{width:46px;height:50px;font-size:20px}
+.cant output{width:28px;text-align:center;font-weight:700}
+.comprar .btn{flex:1}
+.envio{margin-top:14px;font-size:14px;color:var(--soft)}
+.bloq{margin-top:34px}
+.bloq h2{font-size:22px;margin-bottom:12px}
+.pasos3{display:grid;gap:8px}
+.pasos3 div{display:flex;gap:16px;align-items:baseline;background:var(--gris);border-radius:18px;padding:14px 18px}
+.pasos3 .num{font-size:30px;color:var(--sat);line-height:1;min-width:34px}
+.act{display:grid;gap:0}
+.act div{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.act b{font-weight:600}.act span{color:var(--soft)}
+.spec{display:flex;flex-wrap:wrap;gap:8px}
+.spec span{background:var(--gris);border-radius:99px;padding:8px 14px;font-size:14px;font-weight:600}
+.valida{margin-top:18px;font-size:13px;color:#7a7f8c;border-left:3px solid var(--ver);padding-left:12px}
+.sticky-buy{display:none}
+@media(max-width:900px){.sticky-buy{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--crema);border-top:1px solid var(--line);padding:10px 14px;gap:12px;align-items:center;box-shadow:0 -10px 30px rgba(17,26,57,.08)}.sticky-buy b{font:500 19px Manrope,sans-serif}.sticky-buy .btn{margin-left:auto;padding:12px 22px;min-height:46px}body.ficha footer{padding-bottom:90px}}
+
+/* capa de secciones de Ipanema */
+.ipa{display:none;position:absolute;z-index:15;left:12px;top:12px;background:var(--ver);color:var(--az);font:600 11.5px/1 Manrope,sans-serif;letter-spacing:.06em;padding:7px 11px;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.2);pointer-events:none}
+body.secciones .ipa{display:block}
+body.secciones [data-ipa]{outline:2px dashed var(--ver);outline-offset:-6px}
+[data-ipa]{position:relative}
+.dock{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;gap:8px;flex-direction:column;align-items:flex-end}
+.dock button{background:var(--az);color:var(--crema);border-radius:99px;padding:12px 18px;font-weight:700;font-size:13.5px;box-shadow:0 10px 30px rgba(17,26,57,.35);min-height:44px;border:1.5px solid rgba(247,244,236,.25)}
+.dock button[aria-pressed=true]{background:var(--ver);color:var(--az)}
+@media(max-width:900px){body.ficha .dock{bottom:84px}}
+.nota{background:var(--ver);color:var(--az);font-size:13.5px;text-align:center;padding:9px 14px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;background:var(--az);color:var(--crema);padding:14px 22px;border-radius:99px;font-weight:600;z-index:50;transition:.25s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+main[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="nota">Propuesta de diseño para la tienda en Tienda Nube (diseño Ipanema). Prototipo: precios de referencia, beneficios a validar por el cliente.</div>
+<div class="anuncio" data-ipa="Barra de anuncio"><span class="ipa">Barra de anuncio</span>Envíos a todo el país · <b>10% off</b> pagando con transferencia</div>
+<header class="top" data-ipa="Encabezado"><span class="ipa">Encabezado</span>
+<div class="wrap hd">
+<button class="burger" aria-label="Menú" aria-expanded="false" id="burger" style="width:44px;height:44px;place-items:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+<a href="#inicio" class="logo" aria-label="Urskin, inicio"><img src="img/logo-crema.svg" alt="urskin"></a>
+<nav class="nav" aria-label="Principal">
+<a href="#productos">Productos</a><a href="#inicio/necesidad">¿Qué te pide tu piel?</a><a href="#inicio/uso">Cómo se usa</a><a href="#inicio/nosotros">Nosotros</a><a href="#inicio/preguntas">Preguntas</a>
+</nav>
+<div class="acc">
+<button aria-label="Buscar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+<button aria-label="Mi cuenta"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>
+<button class="cart" aria-label="Carrito"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><i id="nc"></i></button>
+</div>
+</div>
+<div class="menu-m" id="menum"><div class="wrap">
+<a href="#productos">Productos</a><a href="#inicio/necesidad">¿Qué te pide tu piel?</a><a href="#inicio/uso">Cómo se usa</a><a href="#inicio/nosotros">Nosotros</a><a href="#inicio/preguntas">Preguntas</a>
+</div></div>
+</header>
+
+<!-- ======================= INICIO ======================= -->
+<main id="v-inicio">
+<section class="hero" data-ipa="Carrusel de imágenes (1 slide)"><span class="ipa">Carrusel de imágenes · 1 slide</span>
+<div class="trama"></div>
+<div class="wrap g" style="position:relative">
+<div>
+<span class="mini">Cosmética coreana para hombres</span>
+<h1 style="margin-top:20px">Que los años te queden <em>bien.</em></h1>
+<p class="sub">Un solo producto hace lo que antes eran tres. Lo elegís según lo que te pide tu piel y lo usás en un minuto.</p>
+<div class="ctas"><a class="btn b-crema" href="#inicio/necesidad">Encontrá el tuyo</a><a class="btn b-line" href="#productos" style="color:var(--crema)">Ver los productos</a></div>
+</div>
+<div class="fotos" aria-hidden="true">
+<figure class="f1"><img src="img/drgeo-moist.jpg" alt=""></figure>
+<figure class="f2"><img src="img/hydro.jpg" alt=""></figure>
+<figure class="f3"><img src="img/drgeo-cica.jpg" alt=""></figure>
+<div class="sello"><span><b>1</b>paso<br>1 minuto</span></div>
+</div>
+</div>
+</section>
+
+<section class="s paso" id="uso" data-ipa="Texto + 3 tarjetas (sección «Informativo» o banner de texto)"><span class="ipa">Banner de texto + tarjetas</span>
+<div class="wrap">
+<div class="sh"><div><span class="mini">Un paso. Todo en uno.</span><h2>Menos frascos, la misma rutina.</h2></div><p>Los productos todo en uno juntan en una sola aplicación lo que hacen el tónico, la esencia y la crema. Para empezar a cuidarte no hace falta un estante lleno.</p></div>
+<div class="eq" aria-label="Tónico más esencia más crema es igual a un todo en uno">
+<div class="old"><span class="num">01</span><b>Tónico</b></div>
+<div class="old"><span class="num">02</span><b>Esencia</b></div>
+<div class="old"><span class="num">03</span><b>Crema</b></div>
+<div class="igual" aria-hidden="true">=</div>
+<div class="new"><span class="mini">Urskin</span><b>Un todo en uno.<br>Un minuto.</b></div>
+</div>
+<div class="uso">
+<div><span class="num">01</span><p><b>Lavate la cara</b><span>Con agua o tu jabón de siempre. También sirve después de afeitarte.</span></p></div>
+<div><span class="num">02</span><p><b>Una presión en la mano</b><span>Lo repartís por la cara y el cuello.</span></p></div>
+<div><span class="num">03</span><p><b>Listo</b><span>Unos toquecitos hasta que se absorba. A la mañana, a la noche o las dos.</span></p></div>
+</div>
+</div>
+</section>
+
+<section class="s" id="necesidad" data-ipa="Banners de categoría (4)"><span class="ipa">Banners de categoría · 4</span>
+<div class="wrap">
+<div class="sh"><div><span class="mini">¿Qué te pide tu piel?</span><h2>Elegí por lo que sentís, no por la marca.</h2></div><p>Cuatro necesidades, cada una con su producto. Si no sabés cuál, empezá por hidratación.</p></div>
+<div class="nec" id="nec"></div>
+</div>
+</section>
+
+<section class="s" style="padding-top:0" data-ipa="Productos destacados"><span class="ipa">Productos destacados</span>
+<div class="wrap">
+<div class="sh"><div><span class="mini">Seleccionados</span><h2>Pocos productos, bien elegidos.</h2></div><a class="btn b-sat" href="#productos">Ver todos</a></div>
+<div class="grid" id="dest"></div>
+</div>
+</section>
+
+<section class="s paso" id="nosotros" data-ipa="Íconos informativos (4)"><span class="ipa">Íconos informativos · 4</span>
+<div class="wrap">
+<div class="sh"><div><span class="mini">Por qué Urskin</span><h2>Cuidarse, sin vueltas.</h2></div><p>Llegás tarde, no sabés por dónde empezar y lo que encontrás está pensado para otro. Por eso hacemos cuatro cosas.</p></div>
+<div class="val">
+<div><i class="ic" style="--m:url(img/ic-3.svg)"></i><h3>Explicamos</h3><p>Qué hace cada producto y cómo se usa, en castellano y sin tecnicismos.</p></div>
+<div><i class="ic" style="--m:url(img/ic-7.svg)"></i><h3>Simplificamos</h3><p>Un producto por necesidad. Una aplicación. Un minuto.</p></div>
+<div><i class="ic" style="--m:url(img/ic-8.svg)"></i><h3>Desmitificamos</h3><p>Lo de «esto es de mujer» ya fue. La piel es piel.</p></div>
+<div><i class="ic" style="--m:url(img/ic-4.svg)"></i><h3>Seleccionamos</h3><p>Pocos productos coreanos, originales e importados, que vale la pena tener.</p></div>
+</div>
+</div>
+</section>
+
+<section class="s frase" data-ipa="Imagen + texto a todo el ancho"><span class="ipa">Imagen + texto (fondo azul con trama)</span>
+<div class="trama"></div><img class="kr" src="img/coreano.svg" alt="">
+<div class="wrap"><span class="mini">Urskin</span>
+<blockquote>Un hombre seguro de sí mismo <em>no pide permiso</em> para cuidarse.</blockquote>
+<a class="btn b-crema" href="#productos" style="margin-top:40px;position:relative">Empezá hoy</a>
+</div>
+</section>
+
+<section class="s" id="preguntas" data-ipa="Preguntas frecuentes"><span class="ipa">Preguntas frecuentes</span>
+<div class="wrap faq">
+<div class="sh" style="display:block"><span class="mini">Preguntas</span><h2>Lo que todos preguntan la primera vez.</h2></div>
+<div>
+<details open><summary>Nunca usé nada. ¿Por dónde empiezo?</summary><p>Por un todo en uno. Si sentís la piel seca o tirante, el de hidratación. Si se te irrita al afeitarte, el de calma. Es un solo producto y lo usás en un minuto.</p></details>
+<details><summary>¿Qué significa «todo en uno»?</summary><p>Que en una sola aplicación hace lo que suelen hacer el tónico, la esencia y la crema. Te ahorrás pasos y frascos.</p></details>
+<details><summary>¿Cuándo lo uso?</summary><p>Después de lavarte la cara o de afeitarte, a la mañana, a la noche o las dos veces.</p></details>
+<details><summary>¿Sirve para mi tipo de piel?</summary><p>Cada producto dice para qué piel está pensado. Si tenés la piel sensible, mirá los de calma.</p></details>
+<details><summary>¿Los productos son originales?</summary><p>Sí. Son productos coreanos importados, con su envase original.</p></details>
+<details><summary>¿Hacen envíos? ¿Cuánto tardan?</summary><p>[A definir con la logística del cliente.]</p></details>
+</div>
+</div>
+</section>
+
+<section style="padding:0 0 clamp(56px,7vw,90px)" data-ipa="Información de compra"><span class="ipa">Información de compra</span>
+<div class="wrap info">
+<div><b>Envíos a todo el país</b><span>Despachamos desde CABA. [Plazos y costos a definir.]</span></div>
+<div><b>Pagá como quieras</b><span>Tarjeta, cuotas o transferencia con 10% off.</span></div>
+<div><b>Compra protegida</b><span>Si algo no está bien, lo resolvemos. Botón de arrepentimiento en el pie.</span></div>
+</div>
+</section>
+</main>
+
+<!-- ======================= CATÁLOGO ======================= -->
+<main id="v-productos" hidden>
+<section class="cab" data-ipa="Página de categoría"><span class="ipa">Página de categoría</span>
+<div class="wrap">
+<p class="miga"><a href="#inicio">Inicio</a> · Productos</p>
+<h1 id="ct">Todos los productos</h1>
+<p id="cd">Cosmética coreana para hombres. Elegí por lo que te pide tu piel.</p>
+<div class="fil" id="fil" role="group" aria-label="Filtrar por necesidad"></div>
+</div>
+</section>
+<section class="s" style="padding-top:clamp(36px,4vw,56px)"><div class="wrap"><div class="grid" id="cat"></div></div></section>
+</main>
+
+<!-- ======================= FICHA ======================= -->
+<main id="v-ficha" hidden>
+<div class="wrap" style="padding-top:22px"><p class="miga" style="color:var(--soft)" id="fmiga"></p></div>
+<div class="wrap fi" data-ipa="Ficha de producto"><span class="ipa">Ficha de producto</span>
+<div class="gal"><div class="th" id="fth"></div><div class="big" id="fbig"></div></div>
+<div class="dat" id="fdat"></div>
+</div>
+<section class="s paso" style="padding:clamp(50px,6vw,80px) 0" data-ipa="Productos relacionados"><span class="ipa">Productos relacionados</span>
+<div class="wrap"><div class="sh"><div><span class="mini">Combinalo con</span><h2>También te puede servir.</h2></div></div><div class="grid" id="frel"></div></div>
+</section>
+<div class="sticky-buy" id="fsticky"></div>
+</main>
+
+<footer data-ipa="Pie de página"><span class="ipa">Pie de página</span>
+<div class="wrap">
+<div class="ft">
+<div><img src="img/logo-crema.svg" alt="urskin"><p style="margin-top:18px;max-width:30ch;color:#dfe3ee">Cosmética coreana para hombres. Que los años te queden bien.</p>
+<form class="news" onsubmit="event.preventDefault();toast('Prototipo: acá se suscribe al newsletter')"><label class="sr" for="nm" style="position:absolute;left:-9999px">Tu mail</label><input id="nm" type="email" placeholder="Tu mail"><button class="btn b-crema" style="padding:12px 18px;min-height:48px">Sumarme</button></form></div>
+<div><h4>Tienda</h4><a href="#productos">Todos los productos</a><a href="#productos/hidratacion">Hidratación</a><a href="#productos/calma">Calma</a><a href="#productos/energia">Cara apagada</a><a href="#productos/labios">Labios</a></div>
+<div><h4>Ayuda</h4><a href="#inicio/preguntas">Preguntas frecuentes</a><a href="#inicio/uso">Cómo se usa</a><a href="#">Envíos y cambios</a><a href="#">Medios de pago</a></div>
+<div><h4>Urskin</h4><a href="#inicio/nosotros">Nosotros</a><a href="#">Instagram</a><a href="#">WhatsApp</a></div>
+</div>
+<div class="legal"><a class="arrep" href="#">Botón de arrepentimiento</a><a href="#">Defensa de las y los consumidores</a><a href="#">Términos y condiciones</a><span>© 2027 Urskin</span></div>
+</div>
+</footer>
+
+<div class="dock"><button id="secc" aria-pressed="false">Ver secciones de Ipanema</button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const NEC={
+ hidratacion:{n:"Hidratación",d:"Piel seca o tirante. Para empezar, el más fácil.",c:"n-hid",img:"drgeo-moist"},
+ calma:{n:"Calma",d:"Piel sensible o irritada, sobre todo después de afeitarte.",c:"n-cal",img:"cicas"},
+ energia:{n:"Cara apagada",d:"Cuando la cara se ve cansada, con vitaminas.",c:"n-vit",img:"vita"},
+ labios:{n:"Labios",d:"Secos o paspados. Discreto, para llevar en el bolsillo.",c:"n-lab",img:"lip"}
+};
+const P=[
+ {id:"drgeo-moist",marca:"Dr. Geo",nom:"Moisture For Men",tipo:"Gel loción hidratante todo en uno · 150 ml",nec:"hidratacion",precio:39900,tag:"Para empezar",
+  uno:"Hidrata en un solo paso y no deja la cara brillosa. Para piel seca o tirante.",textura:"Gel loción, liviano",
+  uso:["Lavate la cara (o terminá de afeitarte).","Una cantidad chica en la palma, por la cara y el cuello.","Toquecitos hasta que se absorba."],
+  quien:"Piel normal, mixta, seca o deshidratada.",
+  act:[["Ácido hialurónico","Retiene el agua en la piel."],["Pantenol (B5)","Hidrata y suaviza."],["Complejo de 9 péptidos","Pensado para la elasticidad de la piel."]]},
+ {id:"hydro",marca:"SCINIC · Power Homme",nom:"Hydro Firming",tipo:"Fluido todo en uno · 150 ml",nec:"hidratacion",precio:46000,
+  uno:"Hidratación en una sola aplicación, con dosificador. Textura liviana que se absorbe enseguida.",textura:"Fluido liviano, con dosificador",
+  uso:["Lavate la cara.","Una presión del dosificador en la palma.","Repartilo por la cara hasta que se absorba."],
+  quien:"Piel seca o normal.",
+  act:[["Ácido hialurónico","Retiene el agua en la piel."],["Hexapéptido-9","Pensado para la elasticidad."]]},
+ {id:"drgeo-cica",marca:"Dr. Geo",nom:"Cica Calming For Men",tipo:"Fluido calmante todo en uno · 150 ml",nec:"calma",precio:39900,tag:"Post afeitado",
+  uno:"Calma y repara la piel mientras la hidrata. Ideal después de afeitarte.",textura:"Fluido tipo leche",
+  uso:["Lavate la cara (o terminá de afeitarte).","Una cantidad chica en la palma, por la cara y el cuello.","Toquecitos hasta que se absorba."],
+  quien:"Piel sensible, mixta o deshidratada.",
+  act:[["Centella asiática (cica)","Calma la piel irritada."],["Niacinamida","Ayuda a equilibrar el brillo."],["Adenosina","Pensada para la elasticidad."]]},
+ {id:"cicas",marca:"SCINIC · Power Homme",nom:"Cica Soothing",tipo:"Fluido todo en uno · 150 ml",nec:"calma",precio:46000,
+  uno:"Calma la piel irritada o sensible en un paso, con dosificador.",textura:"Fluido liviano, con dosificador",
+  uso:["Lavate la cara.","Una presión del dosificador en la palma.","Repartilo por la cara hasta que se absorba."],
+  quien:"Piel sensible o que se irrita.",
+  act:[["Centella asiática","Calma y alivia."],["Madecasósido","Acompaña la reparación de la piel."]]},
+ {id:"vita",marca:"SCINIC · Power Homme",nom:"Vita Tone Up",tipo:"Fluido todo en uno · 150 ml",nec:"energia",precio:46000,
+  uno:"Para la cara apagada o cansada: vitaminas en una sola aplicación.",textura:"Fluido liviano, con dosificador",
+  uso:["Lavate la cara.","Una presión del dosificador en la palma.","Repartilo por la cara hasta que se absorba."],
+  quien:"Piel apagada o con tono desparejo.",
+  act:[["Vitaminas","Revitalizan la piel."],["Glutatión","Pensado para el tono de la piel."]]},
+ {id:"lip",marca:"SCINIC · Power Homme",nom:"Black Lip Balm",tipo:"Bálsamo labial · 4 g",nec:"labios",precio:33000,tag:"Bolsillo",
+  uno:"Hidrata los labios. Negro en la barra y, al aplicarlo, un rosado natural que no se nota.",textura:"Barra giratoria",
+  uso:["Girá la base.","Pasalo por los labios.","Repetí cuando los sientas secos."],
+  quien:"Labios secos o paspados. Para el que quiere algo discreto.",
+  act:[["Fórmula hidratante","Nutre y protege de la sequedad."],["Color que se adapta","Reacciona con el pH de los labios."]]}
+];
+const $=id=>document.getElementById(id);
+const E=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $$=n=>"$"+n.toLocaleString("es-AR");
+let nc=0;
+window.toast=(t)=>{const el=$("toast");el.textContent=t;el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("on"),1800)};
+const agregar=(id,q=1)=>{nc+=q;$("nc").textContent=nc;const p=P.find(x=>x.id===id);toast(`Agregaste ${p.nom} al carrito`)};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(b){e.preventDefault();agregar(b.dataset.add)}});
+
+const card=p=>`<a class="card" href="#p/${p.id}"><div class="ph"><img src="img/${p.id}.jpg" alt="${E(p.marca+" "+p.nom)}" loading="lazy">${p.tag?`<span class="tg">${E(p.tag)}</span>`:""}</div><span class="mini">${E(p.marca)}</span><h3>${E(p.nom)}</h3><p>${E(p.uno)}</p><div class="pr"><b>${$$(p.precio)}</b><span>${$$(Math.round(p.precio*.9))} con transferencia</span></div><button class="add" data-add="${p.id}">Agregar</button></a>`;
+
+$("nec").innerHTML=Object.entries(NEC).map(([k,n])=>`<a href="#productos/${k}" class="${n.c}"><div><span class="mini">${P.filter(p=>p.nec===k).length} ${P.filter(p=>p.nec===k).length>1?"productos":"producto"}</span><h3>${E(n.n)}</h3><p>${E(n.d)}</p></div><img src="img/${n.img}.jpg" alt=""><span class="go">Ver →</span></a>`).join("");
+$("dest").innerHTML=["drgeo-moist","drgeo-cica","vita","hydro","cicas","lip"].map(i=>card(P.find(p=>p.id===i))).join("");
+
+const catalogo=f=>{
+ const n=NEC[f];
+ $("ct").textContent=n?n.n:"Todos los productos";
+ $("cd").textContent=n?n.d:"Cosmética coreana para hombres. Elegí por lo que te pide tu piel.";
+ $("fil").innerHTML=[["","Todos"],...Object.entries(NEC).map(([k,v])=>[k,v.n])].map(([k,t])=>`<button aria-pressed="${(f||"")===k}" data-f="${k}">${E(t)}</button>`).join("");
+ $("fil").querySelectorAll("button").forEach(b=>b.onclick=()=>location.hash="#productos"+(b.dataset.f?"/"+b.dataset.f:""));
+ $("cat").innerHTML=P.filter(p=>!n||p.nec===f).map(card).join("");
+};
+
+const ficha=id=>{
+ const p=P.find(x=>x.id===id)||P[0],n=NEC[p.nec];
+ $("fmiga").innerHTML=`<a href="#inicio" style="text-decoration:none">Inicio</a> · <a href="#productos/${p.nec}" style="text-decoration:none">${E(n.n)}</a> · ${E(p.nom)}`;
+ const vistas=[["img",""],["Dorso",""],["Textura",""],["En la mano",""]];
+ $("fth").innerHTML=vistas.map((v,i)=>i===0?`<button aria-current="true" aria-label="Frente"><img src="img/${p.id}.jpg" alt=""></button>`:`<button class="ph" data-v="${v[0]}" aria-label="${v[0]}">${v[0]}<br>(próxima foto)</button>`).join("");
+ const big=$("fbig");big.innerHTML=`<img src="img/${p.id}.jpg" alt="${E(p.marca+" "+p.nom)}">`;
+ $("fth").querySelectorAll("button").forEach((b,i)=>b.onclick=()=>{$("fth").querySelectorAll("button").forEach(x=>x.removeAttribute("aria-current"));b.setAttribute("aria-current","true");big.innerHTML=i===0?`<img src="img/${p.id}.jpg" alt="${E(p.marca+" "+p.nom)}">`:`<div class="vacia">Foto de «${E(b.dataset.v)}»: la generamos con IA a partir del producto real.</div>`});
+ let q=1;
+ $("fdat").innerHTML=`<span class="mini">${E(p.marca)} · ${E(n.n)}</span><h1>${E(p.nom)}</h1><p class="tipo">${E(p.tipo)}</p><p class="uno">${E(p.uno)}</p>
+ <div class="precio"><b>${$$(p.precio)}</b><span>3 cuotas sin interés de ${$$(Math.round(p.precio/3))}</span><span class="tr">${$$(Math.round(p.precio*.9))} pagando con transferencia</span></div>
+ <div class="comprar"><div class="cant"><button aria-label="Menos" id="qm">−</button><output id="qv">1</output><button aria-label="Más" id="qp">+</button></div><button class="btn b-sat" id="qa">Agregar al carrito</button></div>
+ <p class="envio">Envíos a todo el país · Producto original importado de Corea</p>
+ <div class="bloq"><h2>Cómo se usa</h2><div class="pasos3">${p.uso.map((u,i)=>`<div><span class="num">0${i+1}</span><span>${E(u)}</span></div>`).join("")}</div></div>
+ <div class="bloq"><h2>Para quién es</h2><p style="color:var(--soft)">${E(p.quien)}</p></div>
+ <div class="bloq"><h2>Qué tiene</h2><div class="act">${p.act.map(a=>`<div><b>${E(a[0])}</b><span>${E(a[1])}</span></div>`).join("")}</div></div>
+ <div class="bloq"><h2>Datos</h2><div class="spec"><span>${E(p.tipo.split(" · ")[1])}</span><span>${E(p.textura)}</span><span>Hecho en Corea del Sur</span><span>${E(p.marca)}</span></div></div>
+ <p class="valida">Beneficios según el fabricante. A validar por el cliente antes de publicar.</p>`;
+ $("qm").onclick=()=>{q=Math.max(1,q-1);$("qv").textContent=q};$("qp").onclick=()=>{q=Math.min(9,q+1);$("qv").textContent=q};$("qa").onclick=()=>agregar(p.id,q);
+ const rel=[...P.filter(x=>x.id!==p.id&&x.nec===p.nec),...P.filter(x=>x.id!==p.id&&x.nec!==p.nec&&(x.id==="lip"||p.id==="lip"))].slice(0,3);
+ while(rel.length<3){const x=P.find(y=>y.id!==p.id&&!rel.includes(y));rel.push(x)}
+ $("frel").innerHTML=rel.map(card).join("");
+ $("fsticky").innerHTML=`<div><span class="mini" style="font-size:10px;color:var(--soft)">${E(p.nom)}</span><br><b>${$$(p.precio)}</b></div><button class="btn b-sat" data-add="${p.id}">Agregar</button>`;
+};
+
+const ir=()=>{
+ const h=decodeURIComponent(location.hash.slice(1))||"inicio";
+ const [v,a]=h.split("/");
+ const vista=v==="p"?"ficha":v==="productos"?"productos":"inicio";
+ ["inicio","productos","ficha"].forEach(k=>$("v-"+k).hidden=k!==vista);
+ document.body.classList.toggle("ficha",vista==="ficha");
+ document.querySelectorAll(".nav a").forEach(x=>x.toggleAttribute("aria-current",x.getAttribute("href")==="#"+v));
+ $("menum").classList.remove("on");$("burger").setAttribute("aria-expanded","false");
+ if(vista==="productos")catalogo(a&&NEC[a]?a:"");
+ if(vista==="ficha")ficha(a);
+ if(vista==="inicio"&&a&&$(a)){requestAnimationFrame(()=>$(a).scrollIntoView({behavior:"smooth"}))}else scrollTo(0,0);
+};
+addEventListener("hashchange",ir);ir();
+$("burger").onclick=()=>{const on=$("menum").classList.toggle("on");$("burger").setAttribute("aria-expanded",String(on))};
+$("secc").onclick=e=>{const on=document.body.classList.toggle("secciones");e.currentTarget.setAttribute("aria-pressed",String(on));e.currentTarget.textContent=on?"Ocultar secciones":"Ver secciones de Ipanema"};
+}
+</script>
+</body>
+</html>

@@ -215,10 +215,10 @@ footer{font-size:13.5px;color:var(--soft)}
 <section class="band"><div class="wrap">
 <h2>La tienda</h2>
 <p class="soft" style="margin-top:6px" id="t-estado"></p>
-<a class="cta" id="t-maqueta" href="#">Ver la maqueta de la home y la ficha →</a>
+<a class="cta" id="t-maqueta" href="#">Ver la propuesta de la tienda →</a>
 <div class="dos">
 <div><p class="lbl">Menú</p><div class="chips" id="t-menu"></div>
-<p class="lbl" style="margin-top:26px">Categorías: por paso, no por marca</p><div class="cats" id="t-cats"></div></div>
+<p class="lbl" style="margin-top:26px">Categorías: por necesidad, no por marca</p><div class="cats" id="t-cats"></div></div>
 <div><p class="lbl">Ficha de producto</p><ul class="lst" id="t-ficha"></ul></div>
 </div>
 <p class="lbl" style="margin-top:34px">Página de inicio, de arriba a abajo</p>
@@ -232,10 +232,10 @@ footer{font-size:13.5px;color:var(--soft)}
 
 <main id="v-pedido" hidden>
 <section class="band"><div class="wrap">
-<h2>Piezas de la tienda: pedido a Ale</h2>
+<h2>La tienda: propuesta y pedido a Ale</h2>
 <p style="margin-top:10px;max-width:820px;font-size:17px" id="pd-intro"></p>
 <p class="soft" style="margin-top:8px" id="pd-fecha"></p>
-<button type="button" class="cta" id="pd-copiar" style="border:0">Copiar el pedido para mandarlo por WhatsApp</button>
+<a class="cta" id="pd-prop" href="#" style="margin-right:10px">Ver la propuesta de la tienda →</a><button type="button" class="cta" id="pd-copiar" style="border:0;background:var(--az)">Copiar el pedido para mandarlo por WhatsApp</button>
 <p class="lbl" style="margin-top:30px">Reglas para todas las piezas</p>
 <ul class="lst" id="pd-reglas" style="max-width:900px"></ul>
 <div id="pd-grupos"></div>
@@ -322,7 +322,7 @@ const pz=U.frentes.filter(f=>f.piezas&&/est|vid/.test(f.id)),ph=pz.reduce((a,f)=
 const prox=U.hitos.find(h=>h.estado!=="hecho"&&fecha(h.f)>=hoy);
 $("kpis").innerHTML=[[lz>0?lz:"¡Hoy!","días al lanzamiento del "+corta(U.lanzamiento)],prox?[corta(prox.f),prox.t]:null,[ph+"/"+pt,"piezas de campaña hechas"],[U.bloqueado.length,"temas en pausa o del cliente"]].filter(Boolean).map(k=>`<div class="kpi"><b>${E(k[0])}</b><span>${E(k[1])}</span></div>`).join("");
 $("resumen").textContent=U.resumen;
-$("links").innerHTML=`<a href="${E(U.links.trello)}">Trello</a><a href="${E(U.links.maqueta)}">Maqueta de la tienda</a><span>Archivos: ${E(U.links.carpeta)}</span>`;
+$("links").innerHTML=`<a href="${E(U.links.trello)}">Trello</a><a href="${E(U.links.maqueta)}">Propuesta de la tienda</a><span>Archivos: ${E(U.links.carpeta)}</span>`;
 
 // pestañas
 const TABS=[["tablero","Tablero"],["tienda","Tienda"],["pedido","Pedido a Ale"],["campana","Campaña"],["piezas","Piezas"],["marca","Marca"]];
@@ -369,14 +369,14 @@ $("t-chk").innerHTML=T.checklist.map(c=>`<li class="${c.ok?"ok":""}">${E(c.t)}</
 
 // pedido a Ale
 const P=U.pedido;
-$("pd-intro").textContent=P.intro;
+$("pd-intro").textContent=P.intro;$("pd-prop").href=P.propuesta;
 const todas=P.grupos.flatMap(g=>g.items);
 $("pd-fecha").textContent=`${todas.filter(i=>i.quien==="Ale").length} piezas para Ale y ${todas.filter(i=>i.quien!=="Ale").length} para Salva · fecha tentativa de entrega: ${DIA[fecha(P.fecha).getDay()]} ${corta(P.fecha)}`;
 $("pd-reglas").innerHTML=P.reglas.map(r=>`<li>${E(r)}</li>`).join("");
 const etq=e=>({"pendiente":"t-def","en curso":"t-en","entregado":"t-prox","aprobado":"t-hecho"}[e]||"t-def");
 $("pd-grupos").innerHTML=P.grupos.map(g=>`<p class="lbl pg">${E(g.g)}</p><div class="pd">${g.items.map(i=>`<article class="pc${i.quien==="Salva"?" salva":""}"><div class="h"><b>${E(i.id)}</b><span><span class="tag ${i.quien==="Salva"?"t-prox":"t-cliente"}">${E(i.quien)}</span> <span class="tag ${etq(i.estado)}">${E(i.estado||"pendiente")}</span></span></div><h3>${E(i.p)}</h3><p>${E(i.d)}</p><dl><dt>Compu</dt><dd>${E(i.compu)}</dd><dt>Celular</dt><dd>${E(i.cel)}</dd><dt>Formato</dt><dd>${E(i.f)}</dd></dl></article>`).join("")}</div>`).join("");
 $("pd-impl").innerHTML=P.implementacion.map(r=>`<li>${E(r)}</li>`).join("");
-const txt="Ale, este es el pedido de piezas para la tienda de Urskin (diseño Ipanema). Entrega tentativa: "+corta(P.fecha)+".\n\nReglas:\n"+P.reglas.map(r=>"- "+r).join("\n")+"\n\n"+P.grupos.map(g=>g.g.toUpperCase()+"\n"+g.items.filter(i=>i.quien==="Ale").map(i=>`${i.id} · ${i.p}: ${i.d} Compu: ${i.compu}. Celular: ${i.cel}. ${i.f}.`).join("\n")).filter(b=>b.includes("·")).join("\n\n");
+const txt="Ale, armé una propuesta de la tienda de Urskin para avanzar más rápido: "+P.propuesta+" . Te pido que la revises y me marques cambios. Entrega tentativa: "+corta(P.fecha)+".\n\nReglas:\n"+P.reglas.map(r=>"- "+r).join("\n")+"\n\n"+P.grupos.map(g=>g.g.toUpperCase()+"\n"+g.items.filter(i=>i.quien==="Ale").map(i=>`${i.id} · ${i.p}: ${i.d} Compu: ${i.compu}. Celular: ${i.cel}. ${i.f}.`).join("\n")).filter(b=>b.includes("·")).join("\n\n");
 $("pd-copiar").onclick=e=>{const b=e.currentTarget;navigator.clipboard?.writeText(txt).then(()=>{b.textContent="Copiado";setTimeout(()=>b.textContent="Copiar el pedido para mandarlo por WhatsApp",1600)}).catch(()=>{b.textContent="No se pudo copiar"})};
 
 // campaña

@@ -7,7 +7,7 @@ window.URS = {
   hasta: "2027-01-24",
   links: {
     trello: "https://trello.com/b/b0aOf9XV/urskin-puesta-en-marcha-t1",
-    maqueta: "https://claude.ai/artifact/GBNBw3vBDLq4AzHr2KQgZL",
+    maqueta: "https://salva-luca.github.io/urskin-tablero/propuesta/",
     carpeta: "Dropbox › Claude Code › Urskin"
   },
 
@@ -63,46 +63,44 @@ window.URS = {
     { t: "Estructura de la tienda y maqueta de home y ficha", f: "2026-12-16" },
     { t: "Arquitectura de campaña (borrador)", f: "2026-12-16" },
     { t: "Ángulos, copys y guiones con auditoría de Meta (borrador)", f: "2026-12-16" },
+    { t: "Propuesta de diseño de la tienda (inicio, catálogo y ficha) y fotos de frente de los 6 productos con IA", f: "2026-12-16" },
     { t: "Datos provisorios de los 6 SKU (de la tienda de Asia): 2 Dr. Geo, 3 SCINIC todo en uno y 1 bálsamo SCINIC", f: "2026-12-16" }
   ],
 
   // Pedido de piezas a Ale para la tienda (diseño Ipanema). quien: "Ale" o "Salva". estado: "pendiente", "en curso", "entregado", "aprobado"
   pedido: {
-    fecha: "2026-12-23",
-    intro: "Todo lo que hay que diseñar para la tienda, pieza por pieza. Ipanema no tiene medidas fijas: cada sección se adapta a la proporción de la imagen y acepta una versión para computadora y otra para celular. Por eso fijamos estas medidas, para que todo quede parejo. Ale diseña, Salva implementa en Tienda Nube.",
+    fecha: "2026-12-21",
+    propuesta: "https://salva-luca.github.io/urskin-tablero/propuesta/",
+    intro: "Para avanzar más rápido, Salva armó la propuesta completa de la tienda sobre el brandbook: inicio, catálogo y ficha, en compu y celular, con las fotos de los productos reales hechas con IA. Lo que queda para Ale es revisarla y ajustarla, y sumar las piezas de identidad. Ipanema no tiene medidas fijas (se adapta a la proporción de cada imagen), así que las fijamos nosotros.",
     reglas: [
-      "Sin texto dentro de las imágenes del carrusel y los banners: título, bajada y botón los carga Ipanema, así se leen bien en celular y se pueden cambiar sin rediseñar. Dejar aire para el texto (a la izquierda en compu, arriba en celular).",
+      "La propuesta se ve en el link de arriba. El botón «Ver secciones de Ipanema» muestra a qué sección de Tienda Nube corresponde cada bloque.",
+      "Sin texto dentro de las imágenes del carrusel y los banners: título, bajada y botón los carga Ipanema.",
       "El producto es el real, exacto: Dr. Geo y SCINIC con su envase. El packaging Urskin del brandbook no aparece en la tienda.",
-      "Fondo crema #f7f4ec, colores y tipografías del brandbook. En los textos, nunca «skincare»: «rutina de cuidado».",
-      "JPG (o PNG si tiene transparencia), en sRGB, de menos de 500 KB cada una. Íconos y logo en SVG.",
-      "Nombre de archivo = código de la pieza + versión, por ejemplo A04-carrusel-compu.jpg y A04-carrusel-celular.jpg.",
-      "Se entregan en Dropbox › Claude Code › Urskin › 04 Tienda › diseño › de Ale."
+      "Se organiza por necesidad (hidratación, calma, cara apagada, labios), no por pasos: los productos son todo en uno.",
+      "JPG (o PNG si tiene transparencia), sRGB, de menos de 500 KB. Íconos y logo en SVG. Nombre de archivo = código de la pieza.",
+      "Lo que entregue Ale va a Dropbox › Claude Code › Urskin › 04 Tienda › diseño › de Ale."
     ],
     grupos: [
-      { g: "Diseño general", items: [
-        { id: "A00", p: "Diseño de la home y la ficha de producto", d: "Home y ficha, en compu y celular, siguiendo las secciones de Ipanema (ver pestaña Tienda). Base: la maqueta que ya está armada.", compu: "1440 de ancho", cel: "390 de ancho", f: "Figma o PDF", quien: "Ale" }
+      { g: "Revisión", items: [
+        { id: "A00", p: "Revisar y ajustar la propuesta", d: "Ver la propuesta en compu y celular y marcar qué cambiar (colores, jerarquías, fotos, textos). Salva aplica los cambios.", compu: "1440 de ancho", cel: "390 de ancho", f: "Comentarios o Figma", quien: "Ale" }
       ]},
       { g: "Identidad", items: [
-        { id: "A01", p: "Logo del encabezado", d: "Versión crema para el encabezado azul oscuro y versión azul para fondos claros (mails de la tienda).", compu: "SVG + PNG de 600 × 200", cel: "El mismo", f: "SVG y PNG transparente", quien: "Ale" },
+        { id: "A01", p: "Logo del encabezado", d: "Versión crema para el encabezado azul oscuro (ya está en la propuesta) y versión azul para los mails de la tienda. Confirmar que es la definitiva.", compu: "SVG + PNG de 600 × 200", cel: "El mismo", f: "SVG y PNG transparente", quien: "Ale" },
         { id: "A02", p: "Favicon", d: "El isologo, que se lea a 16 px en la pestaña del navegador.", compu: "512 × 512", cel: "—", f: "PNG", quien: "Ale" },
         { id: "A03", p: "Imagen para compartir", d: "La que aparece cuando se comparte el link por WhatsApp o redes.", compu: "1200 × 630", cel: "—", f: "JPG", quien: "Ale" }
       ]},
       { g: "Página de inicio", items: [
-        { id: "A04", p: "Carrusel principal (1 imagen)", d: "El hero: «Que los años te queden bien». Hombre de 35 a 50 o los productos sobre crema.", compu: "1920 × 800", cel: "1080 × 1350", f: "JPG", quien: "Ale" },
-        { id: "A05", p: "Banners de categoría (3)", d: "Una por categoría, con su producto. Las categorías se cierran con los 6 productos (el «Limpia · Exfolia · Hidrata» era tentativo).", compu: "1080 × 1080", cel: "La misma", f: "JPG", quien: "Ale" },
-        { id: "A06", p: "Imagen + texto", d: "Para el bloque «el punto de partida»: te ves en cámara, notás el cansancio, no sabés por dónde empezar.", compu: "1200 × 1200", cel: "La misma", f: "JPG", quien: "Ale" },
-        { id: "A07", p: "Íconos de la propuesta (4)", d: "Explicamos · Simplificamos · Desmitificamos · Seleccionamos. Línea, del set del brandbook.", compu: "SVG cuadrado", cel: "El mismo", f: "SVG", quien: "Ale" },
-        { id: "A08", p: "Banner de rutina completa", d: "El combo con su precio y el botón «Quiero la rutina».", compu: "1920 × 700", cel: "1080 × 1080", f: "JPG", quien: "Ale" },
-        { id: "A09", p: "Fondo de la frase de cierre", d: "Azul oscuro con la trama de poros, para «Un hombre seguro de sí mismo no pide permiso para cuidarse».", compu: "1920 × 700", cel: "1080 × 1350", f: "JPG", quien: "Ale" },
-        { id: "A10", p: "Íconos de compra (3)", d: "Envíos · Medios de pago · Compra protegida.", compu: "SVG cuadrado", cel: "El mismo", f: "SVG", quien: "Ale" }
+        { id: "A04", p: "Imagen del carrusel principal", d: "En la propuesta es una composición con 3 productos sobre azul con trama. Salva la exporta como imagen; Ale aprueba o propone otra (por ejemplo, retrato de un hombre de 35 a 50).", compu: "1920 × 800", cel: "1080 × 1350", f: "JPG", quien: "Salva" },
+        { id: "A05", p: "Banners de las 4 necesidades", d: "Hidratación · Calma · Cara apagada · Labios, cada uno con su color de la paleta y su producto.", compu: "1080 × 1080", cel: "La misma", f: "JPG", quien: "Salva" },
+        { id: "A06", p: "Fondo de la frase de cierre", d: "Azul oscuro con la trama de poros y caracteres coreanos de acento.", compu: "1920 × 700", cel: "1080 × 1350", f: "JPG", quien: "Salva" },
+        { id: "A07", p: "Íconos de la propuesta (4)", d: "Ya se usan los del brandbook: cabeza con +, dosificador, símbolo masculino, frasco con hoja. Ale confirma o cambia.", compu: "SVG", cel: "El mismo", f: "SVG", quien: "Ale" }
       ]},
       { g: "Productos", items: [
-        { id: "A11", p: "Fotos de catálogo de los 6 productos", d: "Frente, dorso, textura y en la mano, sobre crema. Las hace Salva con IA desde el relevamiento; Ale define la dirección de arte (luz, sombra, encuadre) con una de muestra y aprueba.", compu: "1500 × 1500", cel: "La misma", f: "JPG", quien: "Salva" },
-        { id: "A12", p: "Banner de cada categoría", d: "Cabecera de la página de categoría (opcional: si no hay, queda solo el título).", compu: "1920 × 500", cel: "1080 × 600", f: "JPG", quien: "Ale" }
+        { id: "A11", p: "Fotos de catálogo de los 6 productos", d: "El frente ya está hecho con IA (en la propuesta). Faltan dorso, textura y en la mano. Ale aprueba la dirección de arte.", compu: "1500 × 1500", cel: "La misma", f: "JPG", quien: "Salva" },
+        { id: "A12", p: "Cabecera de cada categoría", d: "Opcional: en la propuesta es un bloque azul con título, sin imagen.", compu: "1920 × 500", cel: "1080 × 600", f: "JPG", quien: "Salva" }
       ]},
       { g: "Páginas", items: [
-        { id: "A13", p: "Cabecera de «Nosotros»", d: "Acompaña los 4 párrafos del punto de partida y la misión.", compu: "1920 × 700", cel: "1080 × 1080", f: "JPG", quien: "Ale" },
-        { id: "A14", p: "Infografía «Cómo se usa»", d: "Mañana y noche, cuánto tiempo lleva, con los productos reales.", compu: "1080 × 1350", cel: "La misma", f: "JPG", quien: "Ale" },
+        { id: "A13", p: "Imagen de «Nosotros»", d: "Acompaña el punto de partida y la misión. Puede ser foto con tratamiento risográfico del brandbook.", compu: "1920 × 700", cel: "1080 × 1080", f: "JPG", quien: "Ale" },
         { id: "A15", p: "Pop-up de bienvenida", d: "Solo si damos descuento en la primera compra o por suscribirse (a definir).", compu: "800 × 800", cel: "El mismo", f: "JPG", quien: "Ale" }
       ]}
     ],
@@ -142,34 +140,32 @@ window.URS = {
   ],
 
   tienda: {
-    estado: "Estructura y maqueta listas. Falta el diseño final de Ale y armarla en Tienda Nube.",
-    menu: ["Armá tu rutina", "Productos", "Cómo se usa", "Preguntas", "Nosotros"],
+    estado: "Propuesta de diseño hecha por Salva sobre el brandbook (inicio, catálogo y ficha, en compu y celular). Ale la revisa; después se arma en Tienda Nube.",
+    menu: ["Productos", "¿Qué te pide tu piel?", "Cómo se usa", "Nosotros", "Preguntas"],
     categorias: [
-      { n: "01 Limpia", d: "Limpiadores" },
-      { n: "02 Exfolia", d: "Exfoliantes" },
-      { n: "03 Hidrata", d: "Cremas, sérums, contorno, protector" },
-      { n: "Rutinas completas", d: "Combos de 2 o 3 pasos con descuento: destino de los anuncios de marca" }
+      { n: "Hidratación", d: "Piel seca o tirante · Dr. Geo Moisture y SCINIC Hydro Firming" },
+      { n: "Calma", d: "Piel sensible o irritada, post afeitado · Dr. Geo Cica Calming y SCINIC Cica Soothing" },
+      { n: "Cara apagada", d: "Cara cansada · SCINIC Vita Tone Up" },
+      { n: "Labios", d: "Secos o paspados · SCINIC Black Lip Balm" }
     ],
     home: [
-      { s: "Barra de anuncio", c: "Envíos a todo el país · cuotas sin interés (a confirmar)" },
-      { s: "Carrusel principal", c: "«Que los años te queden bien.» + 3 pasos, 3 minutos + botón «Armá tu rutina»" },
-      { s: "Banners de categoría", c: "Tarjetas 01 Limpia · 02 Exfolia · 03 Hidrata" },
-      { s: "Productos destacados", c: "Los 6 SKU sobre crema" },
-      { s: "Imagen + texto", c: "«No hablamos de skincare. Hablamos de una rutina.»" },
-      { s: "Íconos informativos", c: "Explicamos · Simplificamos · Desmitificamos · Seleccionamos" },
-      { s: "Banner de rutina completa", c: "Combo de 3 pasos con su precio" },
-      { s: "Preguntas frecuentes", c: "Por dónde empiezo, cuánto tarda, por qué coreano, envíos" },
-      { s: "Frase de cierre", c: "«Un hombre seguro de sí mismo no pide permiso para cuidarse.»" },
-      { s: "Info de compra", c: "Envíos · medios de pago · compra protegida" }
+      { s: "Barra de anuncio", c: "Envíos a todo el país · 10% off con transferencia (a confirmar)" },
+      { s: "Carrusel principal (1 slide)", c: "«Que los años te queden bien.» Un solo producto hace lo que antes eran tres. Botón «Encontrá el tuyo»" },
+      { s: "Banner de texto + tarjetas", c: "«Menos frascos, la misma rutina»: tónico + esencia + crema = un todo en uno. Cómo se usa en 01 · 02 · 03" },
+      { s: "Banners de categoría (4)", c: "¿Qué te pide tu piel? Hidratación · Calma · Cara apagada · Labios" },
+      { s: "Productos destacados", c: "Los 6 productos sobre crema" },
+      { s: "Íconos informativos (4)", c: "Explicamos · Simplificamos · Desmitificamos · Seleccionamos (íconos del brandbook)" },
+      { s: "Imagen + texto a todo el ancho", c: "«Un hombre seguro de sí mismo no pide permiso para cuidarse.» Azul con trama de poros" },
+      { s: "Preguntas frecuentes", c: "Por dónde empiezo, qué es «todo en uno», cuándo se usa, tipo de piel, originales, envíos" },
+      { s: "Información de compra", c: "Envíos · medios de pago · compra protegida" }
     ],
-    ficha: ["Nombre + paso (ej. «Paso 03 · Hidrata»)", "Para qué sirve, en una línea", "Precio, cuotas y comprar", "Cómo se usa: 3 viñetas", "Para quién es", "Qué tiene: 2 o 3 activos en palabras simples", "Presentación, origen y marca", "Combinalo con: los otros pasos", "Fotos: frente, dorso, textura y en la mano, sobre crema"],
-    paginas: ["Cómo armar tu rutina", "Envíos y cambios (pendiente)", "Preguntas frecuentes", "Nosotros", "Botón de arrepentimiento y Defensa del Consumidor (obligatorios)"],
+    ficha: ["Marca · necesidad", "Nombre del producto y tipo (ej. «Fluido calmante todo en uno · 150 ml»)", "Para qué sirve, en una línea", "Precio, 3 cuotas y precio con transferencia", "Cómo se usa: 01 · 02 · 03", "Para quién es", "Qué tiene: 2 o 3 activos en palabras simples", "Datos: tamaño, textura, origen, marca", "Combinalo con: los de la misma necesidad", "Fotos: frente, dorso, textura y en la mano, sobre crema"],
+    paginas: ["Cómo se usa", "Envíos y cambios (pendiente)", "Preguntas frecuentes", "Nosotros", "Botón de arrepentimiento y Defensa del Consumidor (obligatorios)"],
     checklist: [
       { t: "Categorías, menú y páginas", ok: false },
       { t: "Colores y tipografías de la marca en Ipanema", ok: false },
       { t: "Diseño de Ale implementado", ok: false },
       { t: "6 productos con ficha, fotos, precio y stock", ok: false },
-      { t: "Combo de rutina completa", ok: false },
       { t: "Medios de pago y checkout probado", ok: false },
       { t: "Envíos configurados", ok: false },
       { t: "Pixel de Meta y catálogo sincronizado", ok: false },
@@ -298,7 +294,7 @@ window.URS = {
       "El brandbook todavía dice «Dermiko» en varias páginas (2, 4, 5, 11, 12, 14, 19, 23, 34) y describe el logo viejo.",
       "El packaging con marca Urskin es aspiracional: se venden Dr. Geo y SCINIC con su envase.",
       "«5 años menos en la cara» no va en anuncios.",
-      "Los 6 SKU son 5 hidratantes todo en uno y 1 bálsamo labial: no hay limpiador ni exfoliante. Hay que repensar «01 Limpia · 02 Exfolia · 03 Hidrata» en la tienda y en los anuncios."
+      "Los productos son 5 todo en uno y 1 bálsamo: sin limpiador ni exfoliante. La tienda ya se ordena por necesidad; falta sacar los «3 pasos» de los anuncios, estáticos y videos."
     ]
   }
 };
