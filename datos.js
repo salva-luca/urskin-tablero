@@ -1,7 +1,7 @@
 // Tablero de la cuenta Urskin (uso interno: Salva + Ale). Todo el contenido está acá.
 // Fechas AAAA-MM-DD. Estados: "hecho", "en curso", "próximo", "pausa", "a definir".
 window.URS = {
-  actualizado: "2026-12-16",
+  actualizado: "2026-12-18",
   lanzamiento: "2027-01-15",
   desde: "2026-12-14",
   hasta: "2027-01-24",
@@ -14,25 +14,24 @@ window.URS = {
   resumen: "Rutinas de cuidado coreanas para hombres, en Tienda Nube con pauta en Meta. Estuvo frenado un mes esperando la mercadería; se reactivó el 16/12. Ahora: fotos de producto, tienda, arquitectura de campaña y anuncios. Tarjeta, dominio y redes quedan en pausa.",
 
   hitos: [
-    { f: "2026-12-16", t: "Reactivación", estado: "hecho" },
-    { f: "2026-12-18", t: "Fotos de producto" },
+    { f: "2026-12-18", t: "Reunión con el cliente" },
     { f: "2026-12-30", t: "Tienda lista" },
     { f: "2027-01-08", t: "Piezas listas" },
-    { f: "2027-01-12", t: "Aprobación del cliente" },
+    { f: "2027-01-12", t: "OK cliente" },
     { f: "2027-01-15", t: "Lanzamiento" }
   ],
 
   // piezas: [hechas, total, "nombre"]
   frentes: [
-    { id: "fotos", titulo: "Fotos de producto", estado: "en curso", quien: "Ale",
-      que: "Frente, dorso, perfil y en la mano de cada SKU, sobre crema. Después, renders de catálogo con el envase exacto.",
-      piezas: [0, 6, "SKU fotografiados"],
-      barras: [{ d: "2026-12-16", h: "2026-12-18", t: "Fotos" }, { d: "2026-12-19", h: "2026-12-22", t: "Renders" }] },
+    { id: "fotos", titulo: "Fotos de producto", estado: "en curso", quien: "Ale (fotos) · Salva (renders)",
+      que: "Fotos de referencia sacadas (17/12). Prioridad 1: renders de catálogo con el envase exacto (frente, dorso, textura y en la mano).",
+      piezas: [6, 6, "SKU fotografiados"],
+      barras: [{ d: "2026-12-16", h: "2026-12-17", t: "Fotos" }, { d: "2026-12-18", h: "2026-12-22", t: "Renders" }] },
     { id: "tienda", titulo: "Tienda Nube", estado: "en curso", quien: "Salva (diseño con Ale)",
-      que: "Estructura, maqueta de home y ficha, diseño de Ale sobre Ipanema e implementación en el subdominio de prueba.",
-      barras: [{ d: "2026-12-16", h: "2026-12-16", t: "Estructura" }, { d: "2026-12-17", h: "2026-12-23", t: "Diseño" }, { d: "2026-12-24", h: "2026-12-30", t: "Implementación" }] },
-    { id: "fichas", titulo: "Fichas de producto", estado: "próximo", quien: "Ale (valida el cliente)",
-      que: "Nombre, para qué sirve en una línea, cómo se usa, para quién y qué tiene. Cada beneficio, confirmado por el cliente.",
+      que: "Diseño de Ale sobre Ipanema recibido (17/12) y pasado a la propuesta navegable. Sigue: la ficha de producto y la implementación en el subdominio de prueba.",
+      barras: [{ d: "2026-12-16", h: "2026-12-16", t: "Estructura" }, { d: "2026-12-17", h: "2026-12-17", t: "Diseño" }, { d: "2026-12-18", h: "2026-12-30", t: "Implementación" }] },
+    { id: "fichas", titulo: "Fichas de producto", estado: "próximo", quien: "Salva",
+      que: "Nombre, para qué sirve en una línea, cómo se usa, para quién y qué tiene. Sale de la tienda de Asia Oriental y de lo que dice el envase: el cliente no las va a validar, así que no se inventa nada.",
       piezas: [0, 6, "fichas"],
       barras: [{ d: "2026-12-19", h: "2026-12-22", t: "Fichas" }] },
     { id: "arquitectura", titulo: "Arquitectura de campaña", estado: "en curso", quien: "Salva",
@@ -43,7 +42,7 @@ window.URS = {
       piezas: [0, 24, "estáticos"],
       barras: [{ d: "2026-12-28", h: "2027-01-08", t: "Estáticos" }] },
     { id: "videos", titulo: "Videos IA", estado: "próximo", quien: "Salva",
-      que: "6 videos de 30 a 45 segundos, uno por ángulo, con el producto real y casting argentino.",
+      que: "6 videos de 15 a 20 segundos, uno por ángulo, con el producto real y casting argentino. Tono comercial: una crema y chau.",
       piezas: [0, 6, "videos"],
       barras: [{ d: "2026-12-28", h: "2027-01-08", t: "Videos" }] },
     { id: "lanzamiento", titulo: "Aprobación y lanzamiento", estado: "próximo", quien: "Cliente → Salva",
@@ -64,6 +63,10 @@ window.URS = {
     { t: "Arquitectura de campaña (borrador)", f: "2026-12-16" },
     { t: "Ángulos, copys y guiones con auditoría de Meta (borrador)", f: "2026-12-16" },
     { t: "Propuesta de diseño de la tienda (inicio, catálogo y ficha) y fotos de frente de los 6 productos con IA", f: "2026-12-16" },
+    { t: "Fotos de referencia de los 6 productos", f: "2026-12-17" },
+    { t: "Brandbook corregido (sin «Dermiko»)", f: "2026-12-17" },
+    { t: "Diseño de la tienda de Ale (Web-Base) aplicado a la propuesta", f: "2026-12-17" },
+    { t: "Anuncios, estáticos y videos sin «3 pasos», con tono más comercial", f: "2026-12-18" },
     { t: "Datos provisorios de los 6 SKU (de la tienda de Asia): 2 Dr. Geo, 3 SCINIC todo en uno y 1 bálsamo SCINIC", f: "2026-12-16" }
   ],
 
@@ -71,7 +74,7 @@ window.URS = {
   pedido: {
     fecha: "2026-12-21",
     propuesta: "https://salva-luca.github.io/urskin-tablero/propuesta/",
-    intro: "Para avanzar más rápido, Salva armó la propuesta completa de la tienda sobre el brandbook: inicio, catálogo y ficha, en compu y celular, con las fotos de los productos reales hechas con IA. Lo que queda para Ale es revisarla y ajustarla, y sumar las piezas de identidad. Ipanema no tiene medidas fijas (se adapta a la proporción de cada imagen), así que las fijamos nosotros.",
+    intro: "✅ Ale entregó el diseño de la tienda (Web-Base, 17/12) y ya está aplicado a la propuesta. Lo que sigue abierto de esta lista son las piezas sueltas. Antes: para avanzar más rápido, Salva armó la propuesta completa de la tienda sobre el brandbook: inicio, catálogo y ficha, en compu y celular, con las fotos de los productos reales hechas con IA. Lo que queda para Ale es revisarla y ajustarla, y sumar las piezas de identidad. Ipanema no tiene medidas fijas (se adapta a la proporción de cada imagen), así que las fijamos nosotros.",
     reglas: [
       "La propuesta se ve en el link de arriba. El botón «Ver secciones de Ipanema» muestra a qué sección de Tienda Nube corresponde cada bloque.",
       "Sin texto dentro de las imágenes del carrusel y los banners: título, bajada y botón los carga Ipanema.",
@@ -82,7 +85,7 @@ window.URS = {
     ],
     grupos: [
       { g: "Revisión", items: [
-        { id: "A00", p: "Revisar y ajustar la propuesta", d: "Ver la propuesta en compu y celular y marcar qué cambiar (colores, jerarquías, fotos, textos). Salva aplica los cambios.", compu: "1440 de ancho", cel: "390 de ancho", f: "Comentarios o Figma", quien: "Ale" }
+        { id: "A00", estado: "entregado", p: "Revisar y ajustar la propuesta", d: "Ver la propuesta en compu y celular y marcar qué cambiar (colores, jerarquías, fotos, textos). Salva aplica los cambios.", compu: "1440 de ancho", cel: "390 de ancho", f: "Comentarios o Figma", quien: "Ale" }
       ]},
       { g: "Identidad", items: [
         { id: "A01", p: "Logo del encabezado", d: "Versión crema para el encabezado azul oscuro (ya está en la propuesta) y versión azul para los mails de la tienda. Confirmar que es la definitiva.", compu: "SVG + PNG de 600 × 200", cel: "El mismo", f: "SVG y PNG transparente", quien: "Ale" },
@@ -115,16 +118,13 @@ window.URS = {
 
   // lado: "nos" (Salva y Ale) o "cliente"
   proximos: [
-    { t: "Sacar las fotos de los 6 SKU", quien: "Ale", lado: "nos", f: "2026-12-18", estado: "en curso" },
+    { t: "Presentar el avance de la tienda y estáticos al cliente", quien: "Ale + Salva", lado: "nos", f: "2026-12-18", estado: "en curso" },
     { t: "Revisar ángulos, copys y guiones", quien: "Ale + Salva", lado: "nos", f: "2026-12-19" },
-    { t: "Corregir «Dermiko» en el brandbook", quien: "Ale", lado: "nos", f: "2026-12-19" },
-    { t: "Renders de catálogo con el envase exacto", quien: "Salva", lado: "nos", f: "2026-12-22" },
-    { t: "Fichas de producto", quien: "Ale", lado: "nos", f: "2026-12-22" },
-    { t: "Diseño de la tienda sobre Ipanema", quien: "Ale", lado: "nos", f: "2026-12-23" },
+    { t: "Prioridad 1: renders de catálogo con el envase exacto", quien: "Salva", lado: "nos", f: "2026-12-22", estado: "en curso" },
+    { t: "Prioridad 1: ficha de producto (datos de Asia, sin inventar)", quien: "Salva", lado: "nos", f: "2026-12-22" },
     { t: "Armar categorías, menú y páginas en Tienda Nube", quien: "Salva", lado: "nos", f: "2026-12-23" },
     { t: "Implementación de la tienda", quien: "Salva", lado: "nos", f: "2026-12-30" },
     { t: "Nombres finales de los 6 SKU, precio en Urskin y EAN correcto de los Dr. Geo", quien: "Cliente (vía Salva)", lado: "cliente", f: "2026-12-18" },
-    { t: "Validar beneficios y modo de uso de cada producto", quien: "Cliente", lado: "cliente", f: "2026-12-23" },
     { t: "Aprobar el monto de pauta mensual", quien: "Cliente", lado: "cliente", f: "2027-01-06" },
     { t: "Aprobar piezas y campaña", quien: "Cliente", lado: "cliente", f: "2027-01-12" }
   ],
@@ -150,12 +150,12 @@ window.URS = {
     ],
     home: [
       { s: "Barra de anuncio", c: "Envíos a todo el país · 10% off con transferencia (a confirmar)" },
-      { s: "Carrusel principal (1 slide)", c: "«Que los años te queden bien.» Un solo producto hace lo que antes eran tres. Botón «Encontrá el tuyo»" },
-      { s: "Banner de texto + tarjetas", c: "«Menos frascos, la misma rutina»: tónico + esencia + crema = un todo en uno. Cómo se usa en 01 · 02 · 03" },
-      { s: "Banners de categoría (4)", c: "¿Qué te pide tu piel? Hidratación · Calma · Cara apagada · Labios" },
+      { s: "Carrusel principal (1 slide)", c: "«Que los años te queden bien.» Hombre de 45 a 50 + caracteres coreanos. Botones «¿Por dónde empiezo?» y «Ver productos»" },
+      { s: "Banner de texto + tarjetas", c: "«Si tenés un minuto, tenés una solución»: tónico + esencia + crema en un solo producto. 01 Lavate la cara · 02 Aplicá el producto · 03 Seguí con tu día" },
+      { s: "Banners de categoría (4)", c: "«¿Por dónde empiezo? De cremas, quizás no sabés. De tu cara, sí.» Una frase en primera persona por necesidad: Hidratación · Calma · Cara apagada · Labios" },
       { s: "Productos destacados", c: "Los 6 productos sobre crema" },
-      { s: "Íconos informativos (4)", c: "Explicamos · Simplificamos · Desmitificamos · Seleccionamos (íconos del brandbook)" },
-      { s: "Imagen + texto a todo el ancho", c: "«Un hombre seguro de sí mismo no pide permiso para cuidarse.» Azul con trama de poros" },
+      { s: "Íconos informativos (4)", c: "«Hicimos la tarea para que no la hagas vos»: En castellano · En un minuto · Sin prejuicios · Desde Corea" },
+      { s: "Imagen + texto a todo el ancho", c: "«Nuestra filosofía»: retrato en risografía con la trama de poros. Botón «Empezá hoy mismo»" },
       { s: "Preguntas frecuentes", c: "Por dónde empiezo, qué es «todo en uno», cuándo se usa, tipo de piel, originales, envíos" },
       { s: "Información de compra", c: "Envíos · medios de pago · compra protegida" }
     ],
@@ -181,12 +181,12 @@ window.URS = {
       conjunto: "URS | H 30-55 | AR | Amplio",
       conjuntoD: "Hombres 30 a 55, Argentina (o zonas con envío), sin intereses, ubicaciones Advantage+",
       anuncios: [
-        { id: "V01", a: "Rutina 3 min", dest: "combo" },
-        { id: "V02", a: "Hidratante", dest: "ficha" },
-        { id: "V03", a: "«De mujer» ya fue", dest: "combo" },
-        { id: "E01", a: "Tarjetas 01·02·03", dest: "combo" },
-        { id: "E02", a: "Producto + beneficio", dest: "ficha" },
-        { id: "E03", a: "Que los años te queden bien", dest: "combo" }
+        { id: "V01", a: "Una crema y chau", dest: "Hidratación" },
+        { id: "V02", a: "Moisture For Men", dest: "ficha" },
+        { id: "V03", a: "Sin prejuicios", dest: "inicio" },
+        { id: "E01", a: "¿Por dónde empiezo? (4 frases)", dest: "¿Por dónde empiezo?" },
+        { id: "E02", a: "Cica Calming, post afeitado", dest: "ficha" },
+        { id: "E03", a: "Que los años te queden bien", dest: "inicio" }
       ]
     },
     porque: "Pixel nuevo y presupuesto chico: Meta va a juntar pocas compras por semana. Hay que concentrar la plata: un solo conjunto y pocos anuncios a la vez. Con 30 anuncios juntos, 2 se llevan todo y el resto queda sin muestra.",
@@ -209,69 +209,69 @@ window.URS = {
       { m: "Costo por agregado al carrito", p: "Señal temprana, antes de las compras", r: "a calibrar" },
       { m: "Costo por compra", p: "El número que importa", r: "< margen por venta" },
       { m: "ROAS", p: "Ventas sobre inversión", r: "> 1,5 al arranque" },
-      { m: "Ticket promedio", p: "¿Funciona el combo?", r: "—" }
+      { m: "Ticket promedio", p: "¿Llevan más de un producto?", r: "—" }
     ]
   },
 
   angulos: [
-    { id: "A1", n: "3 minutos", d: "3 pasos, 3 minutos, mañana y noche. Se acabó el «no sé por dónde empezar»." },
-    { id: "A2", n: "Que los años te queden bien", d: "El concepto de marca: no frenar el tiempo, llevarlo bien." },
-    { id: "A3", n: "«De mujer» ya fue", d: "Pelo, barba, gimnasio, perfume: la cara es lo único que quedó afuera." },
-    { id: "A4", n: "La cámara no perdona", d: "Videollamadas, fotos, el espejo del ascensor: cuidarse es recuperar el control." },
-    { id: "A5", n: "Coreano, ahora para hombres", d: "Todos hablan de la cosmética coreana: la elegimos y la hicimos simple." },
-    { id: "A6", n: "Producto héroe", d: "Un SKU, qué hace en una línea y cómo se usa. Va a su ficha." }
+    { id: "A1", n: "Una crema y chau", d: "Tónico, esencia y crema en un solo producto. Te lo ponés y seguís con tu día." },
+    { id: "A2", n: "Que los años te queden bien", d: "El tiempo pasa para todos; a algunos les pasa mejor. Un minuto por día." },
+    { id: "A3", n: "Sin prejuicios", d: "Te ponés perfume. ¿Por qué no te pondrías crema?" },
+    { id: "A4", n: "¿Por dónde empiezo?", d: "Frases en primera persona (piel tirante, cara roja al afeitarse, cara cansada, labios) y el producto para cada una." },
+    { id: "A5", n: "Original de Corea", d: "Cosmética coreana importada y original, explicada en castellano, con envíos a todo el país." },
+    { id: "A6", n: "Producto héroe", d: "Un producto, qué hace en una línea, precio y 10% off con transferencia. Va a su ficha." }
   ],
 
   anuncios: [
-    { id: "V01", tipo: "Video", ang: "A1", dest: "Combo", estado: "borrador",
-      textos: ["Limpiás. Exfoliás. Hidratás. 3 minutos a la mañana y 3 a la noche. Eso es todo. Rutinas de cuidado coreanas, pensadas para hombres que no tienen tiempo para rutinas.", "Nadie te explicó por dónde empezar. Acá está: 3 pasos, 3 productos, 3 minutos. Sin tecnicismos y sin estantes llenos de frascos.", "Lo bueno de una rutina corta es que se sostiene. 3 pasos coreanos para cuidar la piel todos los días."],
-      titulares: ["Tu rutina en 3 minutos", "3 pasos. Listo.", "Empezá por acá"] },
-    { id: "V02", tipo: "Video", ang: "A6", dest: "Ficha", estado: "falta SKU",
-      textos: ["Si vas a usar un solo producto, que sea este. [Nombre] hidrata en un paso [y lo que el cliente confirme]. Hecho en Corea.", "[Nombre]: una crema, un minuto, todas las noches. Fórmula coreana, explicada en criollo.", "Paso 03 de la rutina: hidratar. [Beneficio confirmado por el cliente.]"],
-      titulares: ["Un paso. Un minuto.", "Hidratación coreana", "El primer paso es el último"] },
-    { id: "V03", tipo: "Video", ang: "A3", dest: "Combo", estado: "borrador",
-      textos: ["Te cortás el pelo cada tres semanas. Entrenás. Elegís el perfume. ¿Y la cara? Decir que cuidarse es «de mujer» ya fue.", "Un hombre seguro de sí mismo no pide permiso para cuidarse. Rutinas de cuidado coreanas para hombres, en 3 pasos.", "La barba la cuidás. El pelo lo cuidás. La piel de abajo también merece 3 minutos."],
-      titulares: ["No pide permiso", "Cuidarse no tiene género", "3 minutos para vos"] },
-    { id: "E01", tipo: "Estático", ang: "A1", dest: "Combo", estado: "borrador",
-      textos: ["01 Limpia. 02 Exfolia. 03 Hidrata. La rutina completa, con productos coreanos seleccionados para hombres.", "Una rutina que se entiende es una rutina que se sostiene. 3 pasos, 3 productos, en una sola compra.", "Armamos la rutina por vos. Vos solo tenés que usarla."],
-      titulares: ["La rutina completa", "3 pasos, 1 compra", "Empezá hoy"] },
-    { id: "E02", tipo: "Estático", ang: "A6", dest: "Ficha", estado: "falta SKU",
-      textos: ["[Nombre]. [Qué hace en una línea.] Cómo se usa: [una línea]. Así de simple.", "Cosmética coreana seleccionada, explicada en castellano. [Nombre]: [beneficio].", "No es un catálogo infinito. Es el producto justo para el paso [n] de tu rutina."],
-      titulares: ["[Nombre]", "Paso [n]: [acción]", "Hecho en Corea"] },
-    { id: "E03", tipo: "Estático", ang: "A2", dest: "Combo", estado: "borrador",
-      textos: ["Que los años te queden bien. Rutinas de cuidado coreanas para hombres, en 3 pasos y 3 minutos.", "El tiempo pasa para todos. Para algunos, pasa mejor.", "No se trata de parecer más joven. Se trata de llevar bien los años, sean los que sean."],
-      titulares: ["Que los años te queden bien", "Pasa mejor", "3 pasos, 3 minutos"] }
+    { id: "V01", tipo: "Video", ang: "A1", dest: "Hidratación", estado: "borrador",
+      textos: ["Tónico, esencia y crema en un solo producto. Te lo ponés después de lavarte la cara y seguís con tu día. Cosmética coreana para hombres, original e importada.", "Si tenés un minuto, tenés una solución: un todo en uno coreano que hidrata sin dejar la cara brillosa.", "Sin rutinas eternas ni estantes llenos de frascos. Una crema y chau."],
+      titulares: ["Una crema y chau", "Todo en uno, en un minuto", "Cosmética coreana para hombres"] },
+    { id: "V02", tipo: "Video", ang: "A6", dest: "Ficha", estado: "borrador",
+      textos: ["Dr. Geo Moisture For Men: gel loción que hidrata en un solo paso y se absorbe en segundos. Para piel seca o tirante. $39.900, 10% off con transferencia.", "Para la piel que queda tirante después de lavarse la cara: un gel loción coreano todo en uno, liviano y sin brillo.", "Original de Corea. Hidrata, no deja brillo y lo usás en un minuto. Envíos a todo el país."],
+      titulares: ["Moisture For Men · $39.900", "Hidratación en un paso", "Original de Corea"] },
+    { id: "V03", tipo: "Video", ang: "A3", dest: "Inicio", estado: "borrador",
+      textos: ["Te ponés perfume. Te cortás el pelo. Te arreglás la barba. ¿Por qué no te pondrías crema?", "Un hombre seguro de sí mismo no pide permiso para cuidarse. Cosmética coreana para hombres, en un solo producto.", "Lo de «esto es de mujer» ya fue. Un todo en uno, un minuto, y seguís con tu día."],
+      titulares: ["No pide permiso", "¿Y la crema?", "Cuidarse, sin vueltas"] },
+    { id: "E01", tipo: "Estático (carrusel)", ang: "A4", dest: "¿Por dónde empiezo?", estado: "borrador",
+      textos: ["«Me lavo la cara y me queda tirante.» «Cada vez que me afeito, me queda roja.» «Dormí ocho horas, pero mi cara dice cuatro.» Elegí tu frase y te mostramos qué usar.", "De cremas, quizás no sabés. De tu cara, sí. Encontrá el producto para lo que te pasa.", "Cuatro necesidades, seis productos coreanos para hombres. Elegí el tuyo."],
+      titulares: ["¿Por dónde empiezo?", "Elegí tu frase", "De tu cara, sí sabés"] },
+    { id: "E02", tipo: "Estático", ang: "A6", dest: "Ficha", estado: "borrador",
+      textos: ["Dr. Geo Cica Calming For Men: fluido con centella asiática que calma la piel después de afeitarte y la hidrata en el mismo paso. $39.900.", "Afeitarte y seguir con tu día. Un todo en uno coreano con cica, pensado para después de la afeitada.", "Para después de afeitarte: calma, hidrata y no deja brillo. Original de Corea, envíos a todo el país."],
+      titulares: ["Para después de afeitarte", "Cica Calming · $39.900", "Calma en un paso"] },
+    { id: "E03", tipo: "Estático", ang: "A2", dest: "Inicio", estado: "borrador",
+      textos: ["El tiempo pasa para todos. Pero mirá a tus amigos: a algunos les pasa mejor.", "Que los años te queden bien. Cuidar tu piel te lleva un minuto por día.", "No se trata de parecer más joven. Se trata de llevar bien los años, sean los que sean."],
+      titulares: ["Que los años te queden bien", "A algunos les pasa mejor", "Un minuto por día"] }
   ],
 
-  formatos: ["Tarjetas de pasos", "Producto héroe", "Frase tipográfica", "Retrato + producto"],
+  formatos: ["Producto héroe", "Frase", "Retrato + producto", "Precio y oferta"],
   // matriz[ángulo][formato] = [id, descripción]
   matriz: [
-    [["E01", "01·02·03 con los 3 productos"], ["E07", "Combo con «3 min» grande"], ["E13", "«3 pasos. 3 minutos. Listo.»"], ["E19", "Hombre en el baño, toalla al hombro"]],
-    [["E02", "3 pasos sobre azul oscuro"], ["E08", "Producto + concepto"], ["E03", "«Que los años te queden bien.»"], ["E20", "Retrato de un hombre de 45 a 50, seguro"]],
-    [["E04", "Pelo ✓ Barba ✓ Gimnasio ✓ Cara __"], ["E09", "Producto + «no pide permiso»"], ["E14", "«Un hombre seguro de sí mismo no pide permiso…»"], ["E21", "Hombre con barba aplicando la crema"]],
-    [["E05", "Videollamada + 3 pasos"], ["E10", "Producto junto a la laptop"], ["E15", "«Hoy nos vemos más que nunca.»"], ["E22", "Retrato en pantalla de videollamada"]],
-    [["E06", "Pasos con caracteres coreanos"], ["E11", "Producto + 남성 피부 (piel masculina)"], ["E16", "«Todos hablan de la cosmética coreana…»"], ["E23", "Retrato + caracteres coreanos"]],
-    [["E12", "Un producto con su paso"], ["E02*", "Producto + beneficio (lanzamiento)"], ["E17", "«Un producto. Un minuto.»"], ["E24", "Mano con el producto real"]]
+    [["E04", "Tónico + esencia + crema = 1 producto"], ["E05", "«Una crema y chau.»"], ["E06", "El todo en uno al lado del cepillo de dientes"], ["E07", "Todo en uno desde $39.900"]],
+    [["E08", "Los 6 productos sobre crema"], ["E03", "«Que los años te queden bien.»"], ["E09", "Retrato de un hombre de 45 a 50 (el de la tienda)"], ["E10", "10% off con transferencia + envíos"]],
+    [["E11", "Producto + «¿Por qué no te pondrías crema?»"], ["E12", "«Te ponés perfume. ¿Por qué no te pondrías crema?»"], ["E13", "Hombre con barba aplicándose el producto"], ["E14", "Perfume ✓ Barba ✓ Crema ✓"]],
+    [["E15", "Producto + su frase («cara roja» → Cica)"], ["E01", "Las 4 frases en carrusel, cada una con su producto"], ["E16", "Hombre con su frase en primera persona"], ["E17", "Elegí tu frase: 4 necesidades con precio"]],
+    [["E18", "Producto + «Original de Corea»"], ["E19", "«Cosmética coreana, explicada en castellano.»"], ["E20", "Retrato + caracteres coreanos"], ["E21", "Importado, original, envíos a todo el país"]],
+    [["E02", "Cica Calming + «para después de afeitarte»"], ["E22", "«Un producto. Un minuto.»"], ["E23", "Mano con el producto real"], ["E24", "Producto, beneficio en una línea y precio"]]
   ],
-  lanzamientoIds: ["E01", "E02*", "E03"],
+  lanzamientoIds: ["E01", "E02", "E03"],
 
   videos: [
-    { id: "V01", ang: "A1", lanz: true, g: "Cronómetro en el celular sobre la mesada: 03:00", d: "Hace los 3 pasos en tiempo real, con las tarjetas 01·02·03 en pantalla. Termina y sobró tiempo.", c: "«3 pasos. 3 minutos.» + logo", estado: "guion" },
-    { id: "V02", ang: "A6", lanz: true, g: "Primer plano del producto real sobre crema; una mano lo agarra", d: "Textura, aplicación y cómo se absorbe, con el beneficio en una línea.", c: "«Paso 03: Hidrata.» + precio", estado: "falta SKU" },
-    { id: "V03", ang: "A3", lanz: true, g: "Montaje: corte de pelo, barba, gimnasio, perfume ✓ ✓ ✓ ✓. Llega a la cara: «__»", d: "Se pone la crema sin vueltas. Gesto de «¿y qué?».", c: "«Un hombre seguro de sí mismo no pide permiso para cuidarse.»", estado: "guion" },
-    { id: "V04", ang: "A4", lanz: false, g: "Aviso en la laptop: «Reunión en 5 min» (sin ícono de app ni punto rojo)", d: "Rutina rápida antes de conectarse; entra a la llamada tranquilo.", c: "«Te ves más que nunca. Cuidate.»", estado: "guion" },
-    { id: "V05", ang: "A2", lanz: false, g: "Un hombre de 50 se cruza con su reflejo en una vidriera y se gusta", d: "Su rutina de la mañana, con calma.", c: "«Que los años te queden bien.»", estado: "guion" },
-    { id: "V06", ang: "A5", lanz: false, g: "Caracteres coreanos que se transforman en «para hombres»", d: "De Corea al baño porteño: los 3 productos y cómo se usan.", c: "«Cosmética coreana. Explicada en criollo.»", estado: "guion" }
+    { id: "V01", ang: "A1", lanz: true, g: "Se lava la cara y agarra el todo en uno que está al lado del cepillo de dientes", d: "Una presión, se lo pasa y sale del baño. Sobreimpreso: tónico + esencia + crema = 1.", c: "«Una crema y chau.» + producto", estado: "guion" },
+    { id: "V02", ang: "A6", lanz: true, g: "Primer plano del Moisture sobre crema; una mano lo agarra", d: "La textura de gel en la mano, se absorbe y la cara queda sin brillo.", c: "Moisture For Men · $39.900", estado: "guion" },
+    { id: "V03", ang: "A3", lanz: true, g: "Cortes rápidos: perfume ✓, barba ✓, pelo ✓", d: "Llega la crema: se la pone sin vueltas, gesto de «¿y qué?».", c: "«Un hombre seguro de sí mismo no pide permiso para cuidarse.»", estado: "guion" },
+    { id: "V04", ang: "A4", lanz: false, g: "Recién afeitado, frente al espejo. Texto: «Cada vez que me afeito…»", d: "Se pone el Cica Calming y sigue con su día (sin antes y después).", c: "Cica Calming · para después de afeitarte", estado: "guion" },
+    { id: "V05", ang: "A2", lanz: false, g: "Un hombre de 50 se cruza con su reflejo en una vidriera y se gusta", d: "Su minuto de la mañana, con calma.", c: "«Que los años te queden bien.»", estado: "guion" },
+    { id: "V06", ang: "A5", lanz: false, g: "La caja con caracteres coreanos sobre la mesada", d: "La abre, el producto real, y en pantalla: «Original de Corea. Explicado en castellano.»", c: "Envíos a todo el país", estado: "guion" }
   ],
 
   auditoria: [
-    { p: "V01 · 3 minutos", r: "cumple", n: "El cronómetro es parte de la escena: sin interfaz de app real." },
-    { p: "V02 · Hidratante", r: "condición", n: "«Se absorbe rápido», «no deja la cara brillosa» y «hecho en Corea», solo si el cliente lo confirma. El precio tiene que coincidir con la tienda." },
-    { p: "V03 · «De mujer» ya fue", r: "cumple", n: "Habla de hábitos, no de atributos protegidos. Los ✓, como gráfica." },
-    { p: "V04 · La cámara", r: "condición", n: "El aviso de reunión, dentro de la escena: sin ícono de Zoom o Meet ni punto rojo." },
-    { p: "E02 · Producto + beneficio", r: "cambiado", n: "«Seleccionado en Corea» pasó a «Cosmética coreana seleccionada»." },
-    { p: "E03 · Frase", r: "cambiado", n: "«Verte bien con los años que tenés» le adjudicaba una edad al que mira: pasó a «llevar bien los años, sean los que sean»." },
-    { p: "E15 · «Te ves más que nunca»", r: "riesgo bajo", n: "Si Meta lo restringe: «Hoy nos vemos más que nunca»." },
+    { p: "V01 · Una crema y chau", r: "cumple", n: "«Hidrata sin dejar brillo» sale de la descripción del fabricante. Sin promesa de resultado." },
+    { p: "V02 · Moisture", r: "cumple", n: "«Se absorbe en segundos» y «para piel seca o tirante» salen de la ficha de Asia Oriental. El precio tiene que coincidir con la tienda." },
+    { p: "V03 · Sin prejuicios", r: "cumple", n: "Habla de hábitos, no de atributos de la persona." },
+    { p: "E01 · Las 4 frases", r: "condición", n: "Siempre en primera persona de un personaje, entre comillas. Nunca como pregunta al que mira («¿Se te pone roja la cara?»)." },
+    { p: "E02 · Cica Calming", r: "condición", n: "«Calma la piel» está bien como cosmético. No decir «cura», «elimina la irritación» ni «trata»." },
+    { p: "V04 · Post afeitado", r: "riesgo bajo", n: "No mostrar antes y después ni la piel roja en primer plano." },
+    { p: "E03 · Frase", r: "cambiado", n: "«Verte bien con los años que tenés» le adjudicaba una edad al que mira: quedó «llevar bien los años, sean los que sean»." },
     { p: "«5 años menos en la cara» (brandbook)", r: "no usar", n: "Promesa de resultado sin respaldo." }
   ],
 
@@ -291,10 +291,10 @@ window.URS = {
       { n: "Verde de contraste", h: "#d5ff96", u: "Solo de a poco" }
     ],
     alertas: [
-      "El brandbook todavía dice «Dermiko» en varias páginas (2, 4, 5, 11, 12, 14, 19, 23, 34) y describe el logo viejo.",
+      "Tono más comercial y directo que el brandbook: «simple, una sola crema y chau» (devolución de Ale, 17/12).",
       "El packaging con marca Urskin es aspiracional: se venden Dr. Geo y SCINIC con su envase.",
       "«5 años menos en la cara» no va en anuncios.",
-      "Los productos son 5 todo en uno y 1 bálsamo: sin limpiador ni exfoliante. La tienda ya se ordena por necesidad; falta sacar los «3 pasos» de los anuncios, estáticos y videos."
+      "Los productos son 5 todo en uno y 1 bálsamo: sin limpiador ni exfoliante. Nada de «3 pasos» de producto; los «3 pasos» del diseño de Ale son de uso (lavate la cara, aplicá, seguí con tu día)."
     ]
   }
 };

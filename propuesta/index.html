@@ -8,6 +8,7 @@
 <link rel="icon" href="img/iso-verde.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;800&display=swap&text=남성피부매일의관리간단하고확실하게에필요한것만자를다시생각하위새로운기준" rel="stylesheet">
 <style>
 :root{--az:#111a39;--crema:#f7f4ec;--sat:#303ccb;--cel:#b0c2fd;--gris:#e3e9ec;--txt:#111111;--ver:#d5ff96;--foto:#f4f0e7;--soft:#555b6e;--line:#dcdcd4}
 *{box-sizing:border-box;min-width:0}
@@ -228,6 +229,59 @@ footer a:hover{opacity:1}
 .sticky-buy{display:none}
 @media(max-width:900px){.sticky-buy{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--crema);border-top:1px solid var(--line);padding:10px 14px;gap:12px;align-items:center;box-shadow:0 -10px 30px rgba(17,26,57,.08)}.sticky-buy b{font:500 19px Manrope,sans-serif}.sticky-buy .btn{margin-left:auto;padding:12px 22px;min-height:46px}body.ficha footer{padding-bottom:90px}}
 
+/* ===== diseño de Ale (17/12) ===== */
+.kr-f{font-family:"Noto Sans KR",sans-serif}
+.hero2{background:#0b1430;color:var(--crema);position:relative;overflow:hidden}
+.hero2 .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:clamp(560px,62vw,760px);align-items:center}
+.hero2 .tx{padding:56px 0;position:relative;z-index:2}
+.hero2 .mini{color:var(--cel);font-weight:600}
+.hero2 h1{font-size:clamp(52px,6.8vw,100px);line-height:1.02;margin-top:22px;max-width:9.5ch}
+.hero2 h1 em{font-style:normal;color:var(--ver)}
+.hero2 .sub{font-size:clamp(17px,1.6vw,22px);max-width:30ch;margin-top:28px;color:#e7e9f0}
+.hero2 .sub b{color:var(--crema)}
+.hero2 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:38px}
+.hero2 .foto{position:absolute;right:max(0px,calc((100vw - 1280px)/2 - 40px));bottom:0;height:100%;width:min(52vw,720px);z-index:1}
+.hero2 .foto img{position:absolute;bottom:-38%;right:0;width:100%;height:auto}
+.hero2 .krp{position:absolute;right:2%;top:20%;width:min(320px,24vw);opacity:.55;z-index:1}
+.hero2 .krl{position:absolute;left:47%;top:62%;z-index:3;color:#e7e9f0;font-size:14px;line-height:1.6}
+.hero2 .krl b{display:block;color:var(--ver);font-size:30px;font-weight:800;margin-left:-60px;line-height:1.2;margin-bottom:6px}
+@media(max-width:900px){.hero2 .g{grid-template-columns:1fr;min-height:0}.hero2 .tx{padding:44px 0 0}.hero2 .foto{position:relative;right:auto;width:100%;height:auto;aspect-ratio:1/.9;overflow:hidden}.hero2 .foto img{bottom:auto;top:0;width:86%;left:14%}.hero2 .krp{display:none}.hero2 .krl{left:auto;right:18px;top:auto;bottom:24px;font-size:12px}.hero2 .krl b{font-size:22px;margin-left:0}}
+.minuto{background:var(--gris);position:relative;overflow:hidden}
+.minuto .g{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,60px);align-items:end}
+.minuto .ph{align-self:end;position:relative;z-index:1}
+.minuto .ph img{width:100%;max-width:440px;margin-left:auto;margin-right:auto;margin-bottom:-2px}
+.minuto .tx{padding:clamp(56px,7vw,100px) 0;position:relative;z-index:2}
+.minuto .mini{color:var(--sat);font-weight:600}
+.minuto h2{font-size:clamp(38px,4.6vw,64px);margin-top:14px;max-width:13ch}
+.minuto p.b{font-size:17px;margin-top:24px;max-width:50ch;line-height:1.75}
+.tres3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.tres3 div{padding:16px 18px 18px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
+.tres3 .num{font-size:28px}
+.tres3 b{font-size:clamp(24px,2.4vw,34px);font-weight:600;letter-spacing:-.03em;line-height:1}
+.t1{background:var(--sat);color:var(--crema)}.t2{background:var(--cel);color:var(--az)}.t3{background:var(--ver);color:var(--az)}
+.bigkr{position:absolute;font-family:"Noto Sans KR",sans-serif;font-weight:800;line-height:.8;pointer-events:none;user-select:none}
+.minuto .bigkr{right:2%;bottom:-6%;font-size:clamp(120px,17vw,250px);color:var(--crema);z-index:0}
+@media(max-width:900px){.minuto .g{grid-template-columns:1fr}.minuto .ph{order:2}.minuto .ph img{max-width:320px}.minuto .tx{padding-bottom:0}.tres3{gap:10px}.tres3 div{min-height:110px;padding:12px}.tres3 b{font-size:19px}}
+.frases a h3{font-size:clamp(22px,2.1vw,30px);line-height:1.15;margin-top:12px;letter-spacing:-.02em}
+.frases a .mini b{font-weight:700}
+.prodsec{position:relative;overflow:hidden}
+.prodsec .bigkr{right:6%;bottom:-.12em;font-size:clamp(110px,13vw,190px);color:var(--cel);z-index:0}
+.prodsec .wrap{position:relative;z-index:1}
+.porque .sh{border-bottom:1.5px solid var(--az);padding-bottom:36px}
+.porque .val div{border-top:0;padding-top:0}
+.filo{background:#0b1430;color:var(--crema);position:relative;overflow:hidden}
+.filo .g{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);align-items:center;min-height:clamp(440px,42vw,560px)}
+.filo .mini{color:var(--cel);font-weight:600}
+.filo blockquote{margin:22px 0 0;font-size:clamp(36px,5vw,72px);font-weight:600;letter-spacing:-.03em;line-height:1.06;max-width:14ch}
+.filo blockquote em{font-style:normal;color:var(--ver)}
+.filo .ph{position:absolute;right:max(0px,calc((100vw - 1280px)/2 - 40px));bottom:0;width:min(34vw,440px)}
+.filo .dots{position:absolute;left:50%;bottom:30px;width:min(48vw,640px);height:170px;background:url(img/trama.svg) 0 0/430px auto;opacity:.9}
+@media(max-width:900px){.filo .g{grid-template-columns:1fr;padding-top:56px}.filo .ph{position:relative;right:auto;width:70%;margin:30px 0 0 auto}.filo .dots{display:none}}
+@media(max-width:900px){.hero2{display:flex;flex-direction:column}.hero2 .wrap{order:1}.hero2 .foto{order:2;margin-top:24px}.hero2 .krl{display:none}}
+.prodsec{padding-bottom:clamp(120px,12vw,170px)!important}
+.prodsec .bigkr{bottom:-.2em}
+.porque .sh{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:end}
+@media(max-width:900px){.porque .sh{grid-template-columns:1fr}}
 /* capa de secciones de Ipanema */
 .ipa{display:none;position:absolute;z-index:15;left:12px;top:12px;background:var(--ver);color:var(--az);font:600 11.5px/1 Manrope,sans-serif;letter-spacing:.06em;padding:7px 11px;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.2);pointer-events:none}
 body.secciones .ipa{display:block}
@@ -245,14 +299,14 @@ main[hidden]{display:none}
 </style>
 </head>
 <body>
-<div class="nota">Propuesta de diseño para la tienda en Tienda Nube (diseño Ipanema). Prototipo: precios de referencia, beneficios a validar por el cliente.</div>
+<div class="nota">Propuesta de tienda sobre el diseño de Ale (Ipanema). Prototipo navegable: precios de referencia.</div>
 <div class="anuncio" data-ipa="Barra de anuncio"><span class="ipa">Barra de anuncio</span>Envíos a todo el país · <b>10% off</b> pagando con transferencia</div>
 <header class="top" data-ipa="Encabezado"><span class="ipa">Encabezado</span>
 <div class="wrap hd">
 <button class="burger" aria-label="Menú" aria-expanded="false" id="burger" style="width:44px;height:44px;place-items:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
 <a href="#inicio" class="logo" aria-label="Urskin, inicio"><img src="img/logo-crema.svg" alt="urskin"></a>
 <nav class="nav" aria-label="Principal">
-<a href="#productos">Productos</a><a href="#inicio/necesidad">¿Qué te pide tu piel?</a><a href="#inicio/uso">Cómo se usa</a><a href="#inicio/nosotros">Nosotros</a><a href="#inicio/preguntas">Preguntas</a>
+<a href="#productos">Productos</a><a href="#inicio/necesidad">¿Por dónde empiezo?</a><a href="#inicio/uso">Cómo se usa</a><a href="#inicio/nosotros">Nosotros</a><a href="#inicio/preguntas">Preguntas</a>
 </nav>
 <div class="acc">
 <button aria-label="Buscar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
@@ -261,80 +315,72 @@ main[hidden]{display:none}
 </div>
 </div>
 <div class="menu-m" id="menum"><div class="wrap">
-<a href="#productos">Productos</a><a href="#inicio/necesidad">¿Qué te pide tu piel?</a><a href="#inicio/uso">Cómo se usa</a><a href="#inicio/nosotros">Nosotros</a><a href="#inicio/preguntas">Preguntas</a>
+<a href="#productos">Productos</a><a href="#inicio/necesidad">¿Por dónde empiezo?</a><a href="#inicio/uso">Cómo se usa</a><a href="#inicio/nosotros">Nosotros</a><a href="#inicio/preguntas">Preguntas</a>
 </div></div>
 </header>
 
 <!-- ======================= INICIO ======================= -->
 <main id="v-inicio">
-<section class="hero" data-ipa="Carrusel de imágenes (1 slide)"><span class="ipa">Carrusel de imágenes · 1 slide</span>
-<div class="trama"></div>
-<div class="wrap g" style="position:relative">
-<div>
-<span class="mini">Cosmética coreana para hombres</span>
-<h1 style="margin-top:20px">Que los años te queden <em>bien.</em></h1>
-<p class="sub">Un solo producto hace lo que antes eran tres. Lo elegís según lo que te pide tu piel y lo usás en un minuto.</p>
-<div class="ctas"><a class="btn b-crema" href="#inicio/necesidad">Encontrá el tuyo</a><a class="btn b-line" href="#productos" style="color:var(--crema)">Ver los productos</a></div>
-</div>
-<div class="fotos" aria-hidden="true">
-<figure class="f1"><img src="img/drgeo-moist.jpg" alt=""></figure>
-<figure class="f2"><img src="img/hydro.jpg" alt=""></figure>
-<figure class="f3"><img src="img/drgeo-cica.jpg" alt=""></figure>
-<div class="sello"><span><b>1</b>paso<br>1 minuto</span></div>
-</div>
-</div>
+<section class="hero2" data-ipa="Carrusel de imágenes (1 slide)"><span class="ipa">Carrusel de imágenes · 1 slide</span>
+<img class="krp" src="img/coreano.svg" alt="">
+<div class="foto"><img src="img/hombre-hero.webp" alt="Hombre de unos 45 años, con barba corta, tocándose la mandíbula"></div>
+<div class="krl kr-f" aria-hidden="true"><b>남성 피부</b>매일의 관리<br>간단하고 확실하게<br>피부에 필요한 것만<br>남자의 피부를 다시 생각하다<br>피부를 위한 새로운 기준</div>
+<div class="wrap g"><div class="tx">
+<span class="mini">Cuidado facial coreano para hombres</span>
+<h1>Que los años te queden <em>bien.</em></h1>
+<p class="sub">El tiempo pasa para todos. Pero mirá a tus amigos: a algunos les pasa mejor. Cuidar tu piel te lleva <b>sólo un minuto por día.</b></p>
+<div class="ctas"><a class="btn b-crema" href="#inicio/necesidad">¿Por dónde empiezo?</a><a class="btn b-line" href="#productos" style="color:var(--crema)">Ver productos</a></div>
+</div></div>
 </section>
 
-<section class="s paso" id="uso" data-ipa="Texto + 3 tarjetas (sección «Informativo» o banner de texto)"><span class="ipa">Banner de texto + tarjetas</span>
-<div class="wrap">
-<div class="sh"><div><span class="mini">Un paso. Todo en uno.</span><h2>Menos frascos, la misma rutina.</h2></div><p>Los productos todo en uno juntan en una sola aplicación lo que hacen el tónico, la esencia y la crema. Para empezar a cuidarte no hace falta un estante lleno.</p></div>
-<div class="eq" aria-label="Tónico más esencia más crema es igual a un todo en uno">
-<div class="old"><span class="num">01</span><b>Tónico</b></div>
-<div class="old"><span class="num">02</span><b>Esencia</b></div>
-<div class="old"><span class="num">03</span><b>Crema</b></div>
-<div class="igual" aria-hidden="true">=</div>
-<div class="new"><span class="mini">Urskin</span><b>Un todo en uno.<br>Un minuto.</b></div>
-</div>
-<div class="uso">
-<div><span class="num">01</span><p><b>Lavate la cara</b><span>Con agua o tu jabón de siempre. También sirve después de afeitarte.</span></p></div>
-<div><span class="num">02</span><p><b>Una presión en la mano</b><span>Lo repartís por la cara y el cuello.</span></p></div>
-<div><span class="num">03</span><p><b>Listo</b><span>Unos toquecitos hasta que se absorba. A la mañana, a la noche o las dos.</span></p></div>
+<section class="minuto" id="uso" data-ipa="Imagen + texto"><span class="ipa">Imagen + texto</span>
+<span class="bigkr" aria-hidden="true">피부</span>
+<div class="wrap g">
+<div class="ph"><img src="img/hombre-anteojos.webp" alt="Hombre de unos 40 años, con anteojos y camisa celeste, sonriendo" loading="lazy"></div>
+<div class="tx">
+<span class="mini">Un sólo paso · Todo en uno</span>
+<h2>Si tenés un minuto, tenés una solución</h2>
+<p class="b">En Corea encontraron la forma de combinar tónico, esencia y crema en un solo producto. Vos solo tenés que encontrarle un lugar al lado del cepillo de dientes y seguir estos tres simples pasos:</p>
+<div class="tres3"><div class="t1"><span class="num">01</span><b>Lavate la cara</b></div><div class="t2"><span class="num">02</span><b>Aplicá el producto</b></div><div class="t3"><span class="num">03</span><b>Seguí con tu día</b></div></div>
 </div>
 </div>
 </section>
 
 <section class="s" id="necesidad" data-ipa="Banners de categoría (4)"><span class="ipa">Banners de categoría · 4</span>
 <div class="wrap">
-<div class="sh"><div><span class="mini">¿Qué te pide tu piel?</span><h2>Elegí por lo que sentís, no por la marca.</h2></div><p>Cuatro necesidades, cada una con su producto. Si no sabés cuál, empezá por hidratación.</p></div>
-<div class="nec" id="nec"></div>
+<div class="sh"><div><span class="mini">¿Por dónde empiezo?</span><h2 style="max-width:18ch">De cremas, quizás no sabés. De tu cara, sí.</h2><p style="margin-top:22px;color:var(--txt);font-size:17px;max-width:48ch">Elegí la frase que más te suene y te mostramos qué productos te pueden ayudar a combatir el paso del tiempo.</p></div></div>
+<div class="nec frases" id="nec"></div>
 </div>
 </section>
 
-<section class="s" style="padding-top:0" data-ipa="Productos destacados"><span class="ipa">Productos destacados</span>
+<section class="s prodsec" style="padding-top:0" data-ipa="Productos destacados"><span class="ipa">Productos destacados</span>
+<span class="bigkr" aria-hidden="true">남자</span>
 <div class="wrap">
 <div class="sh"><div><span class="mini">Seleccionados</span><h2>Pocos productos, bien elegidos.</h2></div><a class="btn b-sat" href="#productos">Ver todos</a></div>
 <div class="grid" id="dest"></div>
 </div>
 </section>
 
-<section class="s paso" id="nosotros" data-ipa="Íconos informativos (4)"><span class="ipa">Íconos informativos · 4</span>
+<section class="s paso porque" id="nosotros" data-ipa="Íconos informativos (4)"><span class="ipa">Íconos informativos · 4</span>
 <div class="wrap">
-<div class="sh"><div><span class="mini">Por qué Urskin</span><h2>Cuidarse, sin vueltas.</h2></div><p>Llegás tarde, no sabés por dónde empezar y lo que encontrás está pensado para otro. Por eso hacemos cuatro cosas.</p></div>
+<div class="sh"><div><span class="mini">¿Por qué Urskin?</span><h2>Hicimos la tarea para que no la hagas vos</h2></div><p style="color:var(--txt)">Para elegir una crema podés pasar horas leyendo sobre cosmética coreana. O aprovechar que nosotros ya lo hicimos.</p></div>
 <div class="val">
-<div><i class="ic" style="--m:url(img/ic-3.svg)"></i><h3>Explicamos</h3><p>Qué hace cada producto y cómo se usa, en castellano y sin tecnicismos.</p></div>
-<div><i class="ic" style="--m:url(img/ic-7.svg)"></i><h3>Simplificamos</h3><p>Un producto por necesidad. Una aplicación. Un minuto.</p></div>
-<div><i class="ic" style="--m:url(img/ic-8.svg)"></i><h3>Desmitificamos</h3><p>Lo de «esto es de mujer» ya fue. La piel es piel.</p></div>
-<div><i class="ic" style="--m:url(img/ic-4.svg)"></i><h3>Seleccionamos</h3><p>Pocos productos coreanos, originales e importados, que vale la pena tener.</p></div>
+<div><i class="ic" style="--m:url(img/ic-1.svg)"></i><h3>En castellano</h3><p>Te contamos para qué sirve cada fórmula y cómo usarla.</p></div>
+<div><i class="ic" style="--m:url(img/ic-7.svg)"></i><h3>En un minuto</h3><p>Un todo en uno reúne tres productos en una aplicación.</p></div>
+<div><i class="ic" style="--m:url(img/ic-8.svg)"></i><h3>Sin prejuicios</h3><p>Te ponés perfume. ¿Por qué no te pondrías crema?</p></div>
+<div><i class="ic" style="--m:url(img/ic-4.svg)"></i><h3>Desde Corea</h3><p>Importamos solo lo que responde a una necesidad concreta de tu piel.</p></div>
 </div>
 </div>
 </section>
 
-<section class="s frase" data-ipa="Imagen + texto a todo el ancho"><span class="ipa">Imagen + texto (fondo azul con trama)</span>
-<div class="trama"></div><img class="kr" src="img/coreano.svg" alt="">
-<div class="wrap"><span class="mini">Urskin</span>
+<section class="filo" data-ipa="Imagen + texto a todo el ancho"><span class="ipa">Imagen + texto (fondo azul)</span>
+<div class="dots" aria-hidden="true"></div>
+<img class="ph" src="img/hombre-riso.webp" alt="Retrato de un hombre sonriendo, con tratamiento risográfico azul" loading="lazy">
+<div class="wrap g"><div style="position:relative;z-index:2;padding:clamp(56px,6vw,80px) 0">
+<span class="mini">Nuestra filosofía</span>
 <blockquote>Un hombre seguro de sí mismo <em>no pide permiso</em> para cuidarse.</blockquote>
-<a class="btn b-crema" href="#productos" style="margin-top:40px;position:relative">Empezá hoy</a>
-</div>
+<a class="btn b-crema" href="#productos" style="margin-top:40px">Empezá hoy mismo</a>
+</div></div>
 </section>
 
 <section class="s" id="preguntas" data-ipa="Preguntas frecuentes"><span class="ipa">Preguntas frecuentes</span>
@@ -405,10 +451,10 @@ main[hidden]{display:none}
 <script>
 {
 const NEC={
- hidratacion:{n:"Hidratación",d:"Piel seca o tirante. Para empezar, el más fácil.",c:"n-hid",img:"drgeo-moist"},
- calma:{n:"Calma",d:"Piel sensible o irritada, sobre todo después de afeitarte.",c:"n-cal",img:"cicas"},
- energia:{n:"Cara apagada",d:"Cuando la cara se ve cansada, con vitaminas.",c:"n-vit",img:"vita"},
- labios:{n:"Labios",d:"Secos o paspados. Discreto, para llevar en el bolsillo.",c:"n-lab",img:"lip"}
+ hidratacion:{n:"Hidratación",q:"«Me lavo la cara y me queda la piel tirante.»",d:"Piel seca o tirante. Para empezar, el más fácil.",c:"n-hid",img:"drgeo-moist"},
+ calma:{n:"Calma",q:"«Cada vez que me afeito, me queda la cara roja.»",d:"Piel sensible o irritada, sobre todo después de afeitarte.",c:"n-cal",img:"cicas"},
+ energia:{n:"Cara apagada",q:"«Dormí ocho horas, pero mi cara dice que cuatro.»",d:"Cuando la cara se ve cansada, con vitaminas.",c:"n-vit",img:"vita"},
+ labios:{n:"Labios",q:"«Se me parten los labios apenas refresca.»",d:"Secos o paspados. Discreto, para llevar en el bolsillo.",c:"n-lab",img:"lip"}
 };
 const P=[
  {id:"drgeo-moist",marca:"Dr. Geo",nom:"Moisture For Men",tipo:"Gel loción hidratante todo en uno · 150 ml",nec:"hidratacion",precio:39900,tag:"Para empezar",
@@ -452,7 +498,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(
 
 const card=p=>`<a class="card" href="#p/${p.id}"><div class="ph"><img src="img/${p.id}.jpg" alt="${E(p.marca+" "+p.nom)}" loading="lazy">${p.tag?`<span class="tg">${E(p.tag)}</span>`:""}</div><span class="mini">${E(p.marca)}</span><h3>${E(p.nom)}</h3><p>${E(p.uno)}</p><div class="pr"><b>${$$(p.precio)}</b><span>${$$(Math.round(p.precio*.9))} con transferencia</span></div><button class="add" data-add="${p.id}">Agregar</button></a>`;
 
-$("nec").innerHTML=Object.entries(NEC).map(([k,n])=>`<a href="#productos/${k}" class="${n.c}"><div><span class="mini">${P.filter(p=>p.nec===k).length} ${P.filter(p=>p.nec===k).length>1?"productos":"producto"}</span><h3>${E(n.n)}</h3><p>${E(n.d)}</p></div><img src="img/${n.img}.jpg" alt=""><span class="go">Ver →</span></a>`).join("");
+$("nec").innerHTML=Object.entries(NEC).map(([k,n])=>`<a href="#productos/${k}" class="${n.c}"><div><span class="mini"><b>${E(n.n)}</b> · ${P.filter(p=>p.nec===k).length} ${P.filter(p=>p.nec===k).length>1?"productos":"producto"}</span><h3>${E(n.q)}</h3></div><img src="img/${n.img}.jpg" alt=""><span class="go">Ver →</span></a>`).join("");
 $("dest").innerHTML=["drgeo-moist","drgeo-cica","vita","hydro","cicas","lip"].map(i=>card(P.find(p=>p.id===i))).join("");
 
 const catalogo=f=>{
@@ -480,7 +526,7 @@ const ficha=id=>{
  <div class="bloq"><h2>Para quién es</h2><p style="color:var(--soft)">${E(p.quien)}</p></div>
  <div class="bloq"><h2>Qué tiene</h2><div class="act">${p.act.map(a=>`<div><b>${E(a[0])}</b><span>${E(a[1])}</span></div>`).join("")}</div></div>
  <div class="bloq"><h2>Datos</h2><div class="spec"><span>${E(p.tipo.split(" · ")[1])}</span><span>${E(p.textura)}</span><span>Hecho en Corea del Sur</span><span>${E(p.marca)}</span></div></div>
- <p class="valida">Beneficios según el fabricante. A validar por el cliente antes de publicar.</p>`;
+ `;
  $("qm").onclick=()=>{q=Math.max(1,q-1);$("qv").textContent=q};$("qp").onclick=()=>{q=Math.min(9,q+1);$("qv").textContent=q};$("qa").onclick=()=>agregar(p.id,q);
  const rel=[...P.filter(x=>x.id!==p.id&&x.nec===p.nec),...P.filter(x=>x.id!==p.id&&x.nec!==p.nec&&(x.id==="lip"||p.id==="lip"))].slice(0,3);
  while(rel.length<3){const x=P.find(y=>y.id!==p.id&&!rel.includes(y));rel.push(x)}
