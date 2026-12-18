@@ -67,6 +67,7 @@ window.URS = {
     { t: "Brandbook corregido (sin «Dermiko»)", f: "2026-12-17" },
     { t: "Diseño de la tienda de Ale (Web-Base) aplicado a la propuesta", f: "2026-12-17" },
     { t: "Anuncios, estáticos y videos sin «3 pasos», con tono más comercial", f: "2026-12-18" },
+    { t: "Kit de SKU: los 6 productos con vistas reales, escala, colores, texto exacto y errores de la IA", f: "2026-12-18" },
     { t: "Datos provisorios de los 6 SKU (de la tienda de Asia): 2 Dr. Geo, 3 SCINIC todo en uno y 1 bálsamo SCINIC", f: "2026-12-16" }
   ],
 
@@ -124,6 +125,7 @@ window.URS = {
     { t: "Prioridad 1: ficha de producto (datos de Asia, sin inventar)", quien: "Salva", lado: "nos", f: "2026-12-22" },
     { t: "Armar categorías, menú y páginas en Tienda Nube", quien: "Salva", lado: "nos", f: "2026-12-23" },
     { t: "Implementación de la tienda", quien: "Salva", lado: "nos", f: "2026-12-30" },
+    { t: "Medir con regla un Dr. Geo, un SCINIC y el bálsamo; fotos de textura del Dr. Geo Cica e Hydro y del bálsamo aplicado", quien: "Ale + Salva", lado: "nos", f: "2026-12-21" },
     { t: "Nombres finales de los 6 SKU, precio en Urskin y EAN correcto de los Dr. Geo", quien: "Cliente (vía Salva)", lado: "cliente", f: "2026-12-18" },
     { t: "Aprobar el monto de pauta mensual", quien: "Cliente", lado: "cliente", f: "2027-01-06" },
     { t: "Aprobar piezas y campaña", quien: "Cliente", lado: "cliente", f: "2027-01-12" }
