@@ -389,10 +389,10 @@ $("t-impl").innerHTML=U.implementacion.map(r=>`<li>${E(r)}</li>`).join("");
 
 // producto
 $("pr-ver").innerHTML=U.verlo.filter(v=>v.link!=="tienda").map(vcard).join("");
-const GAL=["01-hydro-agua","02-cica-centella","03-vita-sol","04-moisture-azul","05-drgeocica-piedra","06-lip-piedra","07-moisture-textura","08-vita-textura","09-hydro-repisa-calcareo","10-moisture-balcon-mate","11-cica-mano-bomba","13-hydro-padel","14-duo-neceser","15-vita-escritorio","16-lip-bolsillo","17-lip-otono","18-moisture-barberia","21-scinic-trio-cajas","22-vita-ventana","24-hydro-ducha"];
+const GAL=["01-hydro-agua","02-cica-centella","03-vita-sol","04-moisture-azul","05-drgeocica-piedra","06-lip-piedra","07-moisture-textura","08-vita-textura","09-hydro-repisa-calcareo","10-moisture-balcon-mate","11-cica-mano-bomba","13-hydro-padel","14-duo-neceser","15-vita-escritorio","16-lip-bolsillo","17-lip-otono","18-moisture-barberia","19-hombre-espejo","21-scinic-trio-cajas","22-vita-ventana","24-hydro-ducha"];
 $("pr-th").innerHTML=GAL.map(g=>`<a href="${E(U.links.galeria)}"><img src="propuesta/img/g/${g}-s.jpg" alt="" loading="lazy"></a>`).join("");
 $("t-cats2").innerHTML=T.categorias.map((c,i)=>`<div class="cat" style="background:${cc[i%4][0]};color:${cc[i%4][1]}"><b>${E(c.n)}</b><span>${E(c.d)}</span></div>`).join("");
-$("pr-falta").innerHTML=["Medir con regla un Dr. Geo, un SCINIC y el bálsamo (las medidas del kit son estimadas)","Fotos de textura del Dr. Geo Cica y del Hydro, y el bálsamo aplicado","Más fotos del Dr. Geo Cica Calming en uso (las que salieron cambiaban letras chicas)","Fotos con personas: hay una lista, espera el OK de Salva antes de ir a la tienda"].map(x=>`<li>${E(x)}</li>`).join("");
+$("pr-falta").innerHTML=["Medir con regla un Dr. Geo, un SCINIC y el bálsamo (las medidas del kit son estimadas)","Fotos de textura del Dr. Geo Cica y del Hydro, y el bálsamo aplicado","Más fotos del Dr. Geo Cica Calming en uso (las que salieron cambiaban letras chicas)","Más fotos con personas (la primera, aprobada el 18/12)"].map(x=>`<li>${E(x)}</li>`).join("");
 
 // campaña
 const C=U.campana,S=C.estructura;

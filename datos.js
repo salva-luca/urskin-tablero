@@ -16,7 +16,7 @@ window.URS = {
   // lo que se le muestra al cliente y lo que usamos de referencia
   verlo: [
     { t: "La tienda", d: "Propuesta navegable sobre el diseño de Ale: inicio con carrusel, catálogo por necesidad y ficha con fotos. En compu y celular.", link: "tienda", img: "propuesta/img/g/09-hydro-repisa-calcareo-s.jpg", cta: "Abrir la tienda" },
-    { t: "Galería de producto", d: "20 fotos con IA de los 6 productos: estudio, textura y en uso, con escenas de acá. Revisadas contra el envase real.", link: "galeria", img: "propuesta/img/g/13-hydro-padel-s.jpg", cta: "Ver la galería" },
+    { t: "Galería de producto", d: "21 fotos con IA de los 6 productos: estudio, textura y en uso, con escenas de acá. Revisadas contra el envase real.", link: "galeria", img: "propuesta/img/g/13-hydro-padel-s.jpg", cta: "Ver la galería" },
     { t: "Kit de SKU", d: "Los 6 productos tal cual son: vistas reales, escala, colores y texto exacto. Es la referencia de toda pieza con IA. Uso interno.", link: "kit", img: "kit/img/escala.jpg", cta: "Ver el kit" }
   ],
 
@@ -33,8 +33,8 @@ window.URS = {
   // piezas: [hechas, total, "nombre"]
   frentes: [
     { id: "fotos", titulo: "Fotos de producto", estado: "en curso", quien: "Ale (fotos) · Salva (renders)",
-      que: "Kit de SKU hecho (vistas reales, escala y texto exacto) y galería de 20 fotos con IA aprobadas (18/12). Falta: más fotos del Dr. Geo Cica Calming en uso y las fotos con personas (con OK).",
-      piezas: [20, 24, "fotos de galería"],
+      que: "Kit de SKU hecho (vistas reales, escala y texto exacto) y galería de 21 fotos con IA aprobadas (18/12). Falta: más fotos del Dr. Geo Cica Calming en uso y más fotos con personas.",
+      piezas: [21, 24, "fotos de galería"],
       barras: [{ d: "2026-12-16", h: "2026-12-18", t: "Kit y galería" }, { d: "2026-12-21", h: "2026-12-22", t: "Tanda 2" }] },
     { id: "tienda", titulo: "Tienda Nube", estado: "en curso", quien: "Salva (diseño con Ale)",
       que: "Propuesta v3 (18/12) sobre el diseño de Ale: carrusel de 3, fotos de la galería en categorías, tarjetas, fichas y «En la vida real». Sigue: ajustes de la reunión y carga en Tienda Nube.",
@@ -77,7 +77,7 @@ window.URS = {
     { t: "Diseño de la tienda de Ale (Web-Base) aplicado a la propuesta", f: "2026-12-17" },
     { t: "Anuncios, estáticos y videos sin «3 pasos», con tono más comercial", f: "2026-12-18" },
     { t: "Kit de SKU: los 6 productos con vistas reales, escala, colores, texto exacto y errores de la IA", f: "2026-12-18" },
-    { t: "Galería de producto: 20 fotos con IA, revisadas contra el envase real", f: "2026-12-18" },
+    { t: "Galería de producto: 21 fotos con IA, revisadas contra el envase real", f: "2026-12-18" },
     { t: "Tienda v3: carrusel, fotos en uso, ficha con galería, más aire y contraste", f: "2026-12-18" },
     { t: "Datos provisorios de los 6 SKU (de la tienda de Asia): 2 Dr. Geo, 3 SCINIC todo en uno y 1 bálsamo SCINIC", f: "2026-12-16" }
   ],
@@ -104,7 +104,7 @@ window.URS = {
     { t: "Aplicar los cambios de la reunión en la tienda", quien: "Salva", lado: "nos", f: "2026-12-21" },
     { t: "Revisar ángulos, copys y guiones", quien: "Ale + Salva", lado: "nos", f: "2026-12-21" },
     { t: "Medir con regla un Dr. Geo, un SCINIC y el bálsamo; fotos de textura del Dr. Geo Cica e Hydro", quien: "Ale + Salva", lado: "nos", f: "2026-12-21" },
-    { t: "Galería, tanda 2: Dr. Geo Cica en uso y fotos con personas (con OK de Salva)", quien: "Salva", lado: "nos", f: "2026-12-22" },
+    { t: "Galería, tanda 2: Dr. Geo Cica en uso y más fotos con personas", quien: "Salva", lado: "nos", f: "2026-12-22" },
     { t: "Fichas de los 6 productos (datos de Asia y del envase, sin inventar)", quien: "Salva", lado: "nos", f: "2026-12-22" },
     { t: "Categorías, menú y páginas en Tienda Nube", quien: "Salva", lado: "nos", f: "2026-12-23" },
     { t: "Tienda cargada y revisada", quien: "Salva", lado: "nos", f: "2026-12-30" },
