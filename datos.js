@@ -37,7 +37,7 @@ window.URS = {
       piezas: [21, 24, "fotos de galería"],
       barras: [{ d: "2026-12-16", h: "2026-12-18", t: "Kit y galería" }, { d: "2026-12-21", h: "2026-12-22", t: "Tanda 2" }] },
     { id: "tienda", titulo: "Tienda Nube", estado: "en curso", quien: "Salva (diseño con Ale)",
-      que: "Propuesta v3 (18/12) sobre el diseño de Ale: carrusel de 3, fotos de la galería en categorías, tarjetas, fichas y «En la vida real». Sigue: ajustes de la reunión y carga en Tienda Nube.",
+      que: "Armada en Tienda Nube (18/12) en un borrador del diseño: inicio, 6 productos con fotos y ficha, categorías, menú y páginas. Sigue: OK de Salva para publicar el diseño y primera ronda con Ale.",
       barras: [{ d: "2026-12-16", h: "2026-12-18", t: "Diseño" }, { d: "2026-12-19", h: "2026-12-30", t: "Implementación" }] },
     { id: "fichas", titulo: "Fichas de producto", estado: "próximo", quien: "Salva",
       que: "Nombre, para qué sirve en una línea, cómo se usa, para quién y qué tiene. Sale de la tienda de Asia Oriental y de lo que dice el envase: el cliente no las va a validar, así que no se inventa nada.",
@@ -106,7 +106,7 @@ window.URS = {
     { t: "Medir con regla un Dr. Geo, un SCINIC y el bálsamo; fotos de textura del Dr. Geo Cica e Hydro", quien: "Ale + Salva", lado: "nos", f: "2026-12-21" },
     { t: "Galería, tanda 2: Dr. Geo Cica en uso y más fotos con personas", quien: "Salva", lado: "nos", f: "2026-12-22" },
     { t: "Fichas de los 6 productos (datos de Asia y del envase, sin inventar)", quien: "Salva", lado: "nos", f: "2026-12-22" },
-    { t: "Categorías, menú y páginas en Tienda Nube", quien: "Salva", lado: "nos", f: "2026-12-23" },
+    { t: "Publicar el diseño nuevo (hoy está en borrador)", quien: "Salva", lado: "nos", f: "2026-12-21" },
     { t: "Tienda cargada y revisada", quien: "Salva", lado: "nos", f: "2026-12-30" },
     { t: "24 estáticos", quien: "Ale", lado: "nos", f: "2027-01-08" },
     { t: "6 videos IA", quien: "Salva", lado: "nos", f: "2027-01-08" },
@@ -118,16 +118,15 @@ window.URS = {
 
   bloqueado: [
     { t: "Tarjeta para Tienda Nube y Meta Ads", d: "La define Miguel con Tony. Sin tarjeta no se contrata Impulso ni se prende la campaña.", por: "Pausa (Salva)" },
-    { t: "Dominio urskin.com.ar", d: "Lucho no pudo registrarlo el 02/11. Mientras tanto, la tienda anda en el subdominio de mitiendanube.com.", por: "Pausa (Salva)" },
-    { t: "Página de Facebook + Instagram", d: "Los crea Sherman desde el portfolio. Hacen falta antes de lanzar: el anuncio sale desde la página.", por: "Pausa (Salva)" },
+        { t: "Página de Facebook + Instagram", d: "Los crea Sherman desde el portfolio. Hacen falta antes de lanzar: el anuncio sale desde la página.", por: "Pausa (Salva)" },
     { t: "Cuenta publicitaria «Urskin - Ads»", d: "En ARS y hora de Buenos Aires. Depende de la tarjeta.", por: "Pausa (Salva)" },
     { t: "Perfiles de redes completos", d: "Foto, portada y destacadas de Ale. Depende de la página y el Instagram.", por: "Pausa (Salva)" },
     { t: "Pago Nube validado", d: "Selfie con DNI del titular del CUIT. La revisión tarda hasta 3 días hábiles.", por: "Cliente" }
   ],
 
   tienda: {
-    estado: "Propuesta v3 (18/12) sobre el diseño de Ale (Web-Base, Ipanema): inicio, catálogo por necesidad y ficha, en compu y celular, con las fotos de la galería. Después de la reunión se carga en Tienda Nube.",
-    menu: ["Productos", "¿Por dónde empiezo?", "Cómo se usa", "Nosotros", "Preguntas"],
+    estado: "Armada en Tienda Nube (18/12) sobre Ipanema, en el borrador «Urskin v1 (propuesta)»: inicio, 6 productos con fotos y ficha, 4 categorías, menú y 3 páginas. El diseño publicado sigue siendo el de demo hasta que se publique el borrador.",
+    menu: ["Productos (con las 4 categorías)", "Cómo se usa", "Nosotros", "Preguntas"],
     categorias: [
       { n: "Hidratación", d: "Piel seca o tirante · Dr. Geo Moisture y SCINIC Hydro Firming" },
       { n: "Calma", d: "Piel sensible o irritada, post afeitado · Dr. Geo Cica Calming y SCINIC Cica Soothing" },
@@ -150,10 +149,10 @@ window.URS = {
     ficha: ["Marca · necesidad", "Nombre del producto y tipo (ej. «Fluido calmante todo en uno · 150 ml»)", "Para qué sirve, en una línea", "Precio, 3 cuotas y precio con transferencia", "Cómo se usa: 01 · 02 · 03", "Para quién es", "Qué tiene: 2 o 3 activos en palabras simples", "Datos: tamaño, textura, origen, marca", "Combinalo con: los de la misma necesidad", "Fotos: frente de estudio + las de la galería (estudio, textura y en uso)"],
     paginas: ["Cómo se usa", "Envíos y cambios (pendiente)", "Preguntas frecuentes", "Nosotros", "Botón de arrepentimiento y Defensa del Consumidor (obligatorios)"],
     checklist: [
-      { t: "Categorías, menú y páginas", ok: false },
-      { t: "Colores y tipografías de la marca en Ipanema", ok: false },
-      { t: "Diseño de Ale implementado", ok: false },
-      { t: "6 productos con ficha, fotos, precio y stock", ok: false },
+      { t: "Categorías, menú y páginas", ok: true },
+      { t: "Colores y tipografías de la marca en Ipanema", ok: true },
+      { t: "Diseño de Ale implementado (en borrador, falta publicar)", ok: false },
+      { t: "6 productos con ficha, fotos, precio y stock (precio y stock a confirmar)", ok: true },
       { t: "Medios de pago y checkout probado", ok: false },
       { t: "Envíos configurados", ok: false },
       { t: "Pixel de Meta y catálogo sincronizado", ok: false },
