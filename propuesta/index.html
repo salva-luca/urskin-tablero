@@ -198,7 +198,7 @@ footer a:hover{opacity:1}
 .gal .th button[aria-current]{border-color:var(--az)}
 .gal .th button img{width:100%;height:100%;object-fit:cover}
 .gal .th .ph{display:grid;place-items:center;font:600 10px/1.2 Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#8b8f9c;border:1.5px dashed #c4c6c0;background:transparent;text-align:center;padding:6px}
-.gal .big{border-radius:28px;overflow:hidden;background:var(--foto);aspect-ratio:1}
+.gal .big{border-radius:28px;overflow:hidden;background:var(--foto);aspect-ratio:4/5}
 .gal .big img{width:100%;height:100%;object-fit:cover}
 .gal .big .vacia{width:100%;height:100%;display:grid;place-items:center;text-align:center;color:#8b8f9c;font-size:15px;padding:30px;border:2px dashed #c4c6c0;border-radius:28px}
 .dat .mini{color:var(--sat)}
@@ -279,9 +279,71 @@ footer a:hover{opacity:1}
 @media(max-width:900px){.filo .g{grid-template-columns:1fr;padding-top:56px}.filo .ph{position:relative;right:auto;width:70%;margin:30px 0 0 auto}.filo .dots{display:none}}
 @media(max-width:900px){.hero2{display:flex;flex-direction:column}.hero2 .wrap{order:1}.hero2 .foto{order:2;margin-top:24px}.hero2 .krl{display:none}}
 .prodsec{padding-bottom:clamp(120px,12vw,170px)!important}
-.prodsec .bigkr{bottom:-.2em}
+.prodsec .bigkr{bottom:.02em;opacity:.7}
 .porque .sh{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:end}
 @media(max-width:900px){.porque .sh{grid-template-columns:1fr}}
+/* ===== v3 (18/12): slider, aire, contraste ===== */
+.slider{position:relative;background:#0b1430;color:var(--crema);overflow:hidden}
+.slides{position:relative;min-height:clamp(560px,62vw,760px)}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s .7s}
+.slide.on{opacity:1;visibility:visible;transition:opacity .7s ease}
+.slide.hero2{position:absolute}
+.slide .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide .velo{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,20,48,.94) 0%,rgba(11,20,48,.82) 34%,rgba(11,20,48,.25) 62%,rgba(11,20,48,0) 80%)}
+.slide .tx2{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;min-height:clamp(560px,62vw,760px);padding:56px 0;max-width:560px}
+.slide .tx2 .mini{color:var(--cel);font-weight:600}
+.slide .tx2 h2{font-size:clamp(46px,6vw,88px);line-height:1.02;margin-top:20px;letter-spacing:-.03em}
+.slide .tx2 h2 em{font-style:normal;color:var(--ver)}
+.slide .tx2 p{font-size:clamp(17px,1.5vw,21px);margin-top:24px;color:#e7e9f0;max-width:32ch;line-height:1.5}
+.slide .tx2 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.sl-ui{position:absolute;z-index:6;left:0;right:0;bottom:26px;pointer-events:none}
+.sl-ui .wrap{display:flex;align-items:center;gap:14px}
+.sl-dots{display:flex;gap:8px;pointer-events:auto}
+.sl-dots button{width:44px;height:44px;display:grid;place-items:center;padding:0}
+.sl-dots button:before{content:"";width:28px;height:4px;border-radius:2px;background:rgba(247,244,236,.35);transition:background .3s,width .3s}
+.sl-dots button[aria-current=true]:before{background:var(--ver);width:44px}
+.sl-ar{margin-left:auto;display:flex;gap:8px;pointer-events:auto}
+.sl-ar button{width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(247,244,236,.45);display:grid;place-items:center}
+.sl-ar button:hover{background:rgba(247,244,236,.12)}
+.hero2 .krp{opacity:.32;top:14%;right:3%;width:min(260px,20vw);z-index:0}
+.hero2 .trama-h{position:absolute;left:0;bottom:0;width:46%;height:180px;background:url(img/trama.svg) 0 0/430px auto;opacity:.18;z-index:0;-webkit-mask:linear-gradient(0deg,#000,transparent);mask:linear-gradient(0deg,#000,transparent)}
+@media(max-width:900px){
+ .slides{min-height:0;display:grid}
+ .slide{position:relative;grid-area:1/1;inset:auto}
+ .slide.hero2{position:relative}
+ .slide .bg{position:relative;height:auto;aspect-ratio:16/10}
+ .slide .velo{display:none}
+ .slide .tx2{min-height:0;padding:30px 0 96px}
+ .sl-ar{display:none}
+ .hero2 .trama-h{display:none}
+}
+.confianza{background:var(--crema);border-bottom:1px solid var(--line)}
+.confianza .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding-top:22px;padding-bottom:22px}
+.confianza div{display:flex;gap:12px;align-items:center;font-size:14.5px;font-weight:600;color:var(--az)}
+.confianza i{flex:none;width:36px;height:36px;border-radius:50%;background:var(--gris);display:grid;place-items:center;font-style:normal;color:var(--sat)}
+@media(max-width:900px){.confianza .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.confianza div{font-size:13.5px}}
+.minuto .bigkr{right:auto;left:-1%;top:-4%;bottom:auto;font-size:clamp(120px,15vw,230px);opacity:.75}
+.minuto .tres3 div{border-radius:6px}
+.vida{background:var(--az);color:var(--crema);position:relative;overflow:hidden}
+.vida .trama{position:absolute;right:0;top:0;width:40%;height:220px;opacity:.16;-webkit-mask:linear-gradient(180deg,#000,transparent);mask:linear-gradient(180deg,#000,transparent)}
+.vida .sh .mini{color:var(--ver)}
+.vida .sh p{color:#dfe3ee}
+.tira{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(240px,24vw,330px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px clamp(18px,4vw,48px) 18px;padding-left:max(clamp(18px,4vw,48px),calc((100vw - 1280px)/2 + clamp(18px,4vw,48px)));scrollbar-width:thin;scrollbar-color:rgba(247,244,236,.3) transparent}
+.tira a{scroll-snap-align:start;text-decoration:none;display:block}
+.tira figure{margin:0;border-radius:22px;overflow:hidden;aspect-ratio:4/5;background:#1a2550;position:relative}
+.tira img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.tira a:hover img{transform:scale(1.04)}
+.tira figcaption{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(11,20,48,.78);backdrop-filter:blur(6px);border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.35}
+.tira figcaption b{display:block;font-size:15px}
+.tira figcaption span{color:var(--cel);font-size:12.5px}
+.card .ph .alt{position:absolute;inset:0;opacity:0;transition:opacity .4s}
+.card:hover .ph .alt{opacity:1}
+.nec a img{object-fit:cover;box-shadow:0 18px 34px -18px rgba(0,0,0,.45)}
+.filo .ph{-webkit-mask:radial-gradient(ellipse 62% 70% at 54% 40%,#000 62%,transparent 100%);mask:radial-gradient(ellipse 62% 70% at 54% 40%,#000 62%,transparent 100%);bottom:auto;top:50%;transform:translateY(-50%);width:min(36vw,500px);z-index:1}
+.filo .dots{left:auto;right:max(0px,calc((100vw - 1280px)/2 + 20px));bottom:auto;top:12%;width:min(40vw,520px);height:76%;opacity:.35;z-index:0;-webkit-mask:radial-gradient(closest-side,#000,transparent);mask:radial-gradient(closest-side,#000,transparent)}
+@media(max-width:900px){.filo .ph{position:relative;top:auto;transform:none;width:84%;margin:10px auto 0;display:block}}
+.prodsec .sh p{color:var(--soft);font-size:17px;margin-top:14px;max-width:44ch}
+@media(max-width:900px){.gal .th{flex-direction:row;overflow-x:auto;padding-bottom:4px}.gal .th button{flex:none;width:72px}}
 /* capa de secciones de Ipanema */
 .ipa{display:none;position:absolute;z-index:15;left:12px;top:12px;background:var(--ver);color:var(--az);font:600 11.5px/1 Manrope,sans-serif;letter-spacing:.06em;padding:7px 11px;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.2);pointer-events:none}
 body.secciones .ipa{display:block}
@@ -321,26 +383,55 @@ main[hidden]{display:none}
 
 <!-- ======================= INICIO ======================= -->
 <main id="v-inicio">
-<section class="hero2" data-ipa="Carrusel de imágenes (1 slide)"><span class="ipa">Carrusel de imágenes · 1 slide</span>
+<section class="slider" data-ipa="Carrusel de imágenes (3 slides)" aria-roledescription="carrusel" aria-label="Destacados"><span class="ipa">Carrusel de imágenes · 3 slides</span>
+<div class="slides" id="slides">
+<div class="slide hero2 on" role="group" aria-roledescription="slide" aria-label="1 de 3">
+<div class="trama-h" aria-hidden="true"></div>
 <img class="krp" src="img/coreano.svg" alt="">
 <div class="foto"><img src="img/hombre-hero.webp" alt="Hombre de unos 45 años, con barba corta, tocándose la mandíbula"></div>
-<div class="krl kr-f" aria-hidden="true"><b>남성 피부</b>매일의 관리<br>간단하고 확실하게<br>피부에 필요한 것만<br>남자의 피부를 다시 생각하다<br>피부를 위한 새로운 기준</div>
 <div class="wrap g"><div class="tx">
 <span class="mini">Cuidado facial coreano para hombres</span>
 <h1>Que los años te queden <em>bien.</em></h1>
-<p class="sub">El tiempo pasa para todos. Pero mirá a tus amigos: a algunos les pasa mejor. Cuidar tu piel te lleva <b>sólo un minuto por día.</b></p>
+<p class="sub">El tiempo pasa para todos. Pero mirá a tus amigos: a algunos les pasa mejor. Cuidarte la cara te lleva <b>un minuto por día.</b></p>
 <div class="ctas"><a class="btn b-crema" href="#inicio/necesidad">¿Por dónde empiezo?</a><a class="btn b-line" href="#productos" style="color:var(--crema)">Ver productos</a></div>
 </div></div>
+</div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="2 de 3">
+<img class="bg" src="img/g/09-hydro-repisa-calcareo.jpg" alt="SCINIC Hydro Firming en la repisa de un baño con azulejos calcáreos, al lado del cepillo de dientes" style="object-position:72% 50%">
+<div class="velo"></div>
+<div class="wrap"><div class="tx2">
+<span class="mini">Todo en uno</span>
+<h2>Una crema <em>y chau.</em></h2>
+<p>Tónico, esencia y crema en un solo producto. Te lo ponés después de lavarte la cara y seguís con tu día.</p>
+<div class="ctas"><a class="btn b-crema" href="#productos/hidratacion">Ver los de hidratación</a></div>
+</div></div>
+</div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="3 de 3">
+<img class="bg" src="img/g/10-moisture-balcon-mate.jpg" alt="Dr. Geo Moisture en la mesa de un balcón, con un mate y un termo" style="object-position:62% 50%">
+<div class="velo"></div>
+<div class="wrap"><div class="tx2">
+<span class="mini">Original de Corea</span>
+<h2>Cosmética coreana, <em>explicada en castellano.</em></h2>
+<p>Elegimos pocos productos y te contamos para qué sirve cada uno, sin vueltas. Envíos a todo el país.</p>
+<div class="ctas"><a class="btn b-crema" href="#productos">Ver los 6 productos</a></div>
+</div></div>
+</div>
+</div>
+<div class="sl-ui"><div class="wrap"><div class="sl-dots" id="sldots"></div><div class="sl-ar"><button id="slprev" aria-label="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></button><button id="slnext" aria-label="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg></button></div></div></div>
 </section>
+
+<div class="confianza" data-ipa="Información de envío"><span class="ipa">Información de envío</span><div class="wrap">
+<div><i>✓</i>Original de Corea</div><div><i>→</i>Envíos a todo el país</div><div><i>%</i>10% off por transferencia</div><div><i>↺</i>Compra protegida</div>
+</div></div>
 
 <section class="minuto" id="uso" data-ipa="Imagen + texto"><span class="ipa">Imagen + texto</span>
 <span class="bigkr" aria-hidden="true">피부</span>
 <div class="wrap g">
 <div class="ph"><img src="img/hombre-anteojos.webp" alt="Hombre de unos 40 años, con anteojos y camisa celeste, sonriendo" loading="lazy"></div>
 <div class="tx">
-<span class="mini">Un sólo paso · Todo en uno</span>
-<h2>Si tenés un minuto, tenés una solución</h2>
-<p class="b">En Corea encontraron la forma de combinar tónico, esencia y crema en un solo producto. Vos solo tenés que encontrarle un lugar al lado del cepillo de dientes y seguir estos tres simples pasos:</p>
+<span class="mini">Un solo producto · Un minuto</span>
+<h2>Si tenés un minuto, tenés una solución.</h2>
+<p class="b">En Corea juntaron tónico, esencia y crema en un solo producto. Vos solo tenés que hacerle lugar al lado del cepillo de dientes. Así se usa:</p>
 <div class="tres3"><div class="t1"><span class="num">01</span><b>Lavate la cara</b></div><div class="t2"><span class="num">02</span><b>Aplicá el producto</b></div><div class="t3"><span class="num">03</span><b>Seguí con tu día</b></div></div>
 </div>
 </div>
@@ -356,14 +447,22 @@ main[hidden]{display:none}
 <section class="s prodsec" style="padding-top:0" data-ipa="Productos destacados"><span class="ipa">Productos destacados</span>
 <span class="bigkr" aria-hidden="true">남자</span>
 <div class="wrap">
-<div class="sh"><div><span class="mini">Seleccionados</span><h2>Pocos productos, bien elegidos.</h2></div><a class="btn b-sat" href="#productos">Ver todos</a></div>
+<div class="sh"><div><span class="mini">Seleccionados</span><h2>Pocos productos, bien elegidos.</h2><p>Seis, no sesenta. Cada uno resuelve una cosa y lo usás en un minuto.</p></div><a class="btn b-sat" href="#productos">Ver todos</a></div>
 <div class="grid" id="dest"></div>
 </div>
 </section>
 
+<section class="s vida" data-ipa="Carrusel de imágenes con link"><span class="ipa">Carrusel de imágenes con link</span>
+<div class="trama" aria-hidden="true" style="background:url(img/trama.svg) 0 0/430px auto"></div>
+<div class="wrap">
+<div class="sh"><div><span class="mini">En la vida real</span><h2>Entra en tu día. No te lo complica.</h2></div><p>En el baño, en el bolso del pádel o en el bolsillo de la campera. Tocá una foto y te llevamos al producto.</p></div>
+</div>
+<div class="tira" id="tira"></div>
+</section>
+
 <section class="s paso porque" id="nosotros" data-ipa="Íconos informativos (4)"><span class="ipa">Íconos informativos · 4</span>
 <div class="wrap">
-<div class="sh"><div><span class="mini">¿Por qué Urskin?</span><h2>Hicimos la tarea para que no la hagas vos</h2></div><p style="color:var(--txt)">Para elegir una crema podés pasar horas leyendo sobre cosmética coreana. O aprovechar que nosotros ya lo hicimos.</p></div>
+<div class="sh"><div><span class="mini">¿Por qué Urskin?</span><h2>Hicimos la tarea para que no la hagas vos.</h2></div><p style="color:var(--txt)">Para elegir una crema podés pasar horas leyendo sobre cosmética coreana. O aprovechar que nosotros ya lo hicimos.</p></div>
 <div class="val">
 <div><i class="ic" style="--m:url(img/ic-1.svg)"></i><h3>En castellano</h3><p>Te contamos para qué sirve cada fórmula y cómo usarla.</p></div>
 <div><i class="ic" style="--m:url(img/ic-7.svg)"></i><h3>En un minuto</h3><p>Un todo en uno reúne tres productos en una aplicación.</p></div>
@@ -451,10 +550,10 @@ main[hidden]{display:none}
 <script>
 {
 const NEC={
- hidratacion:{n:"Hidratación",q:"«Me lavo la cara y me queda la piel tirante.»",d:"Piel seca o tirante. Para empezar, el más fácil.",c:"n-hid",img:"drgeo-moist"},
- calma:{n:"Calma",q:"«Cada vez que me afeito, me queda la cara roja.»",d:"Piel sensible o irritada, sobre todo después de afeitarte.",c:"n-cal",img:"cicas"},
- energia:{n:"Cara apagada",q:"«Dormí ocho horas, pero mi cara dice que cuatro.»",d:"Cuando la cara se ve cansada, con vitaminas.",c:"n-vit",img:"vita"},
- labios:{n:"Labios",q:"«Se me parten los labios apenas refresca.»",d:"Secos o paspados. Discreto, para llevar en el bolsillo.",c:"n-lab",img:"lip"}
+ hidratacion:{n:"Hidratación",q:"«Me lavo la cara y me queda la piel tirante.»",d:"Piel seca o tirante. Para empezar, el más fácil.",c:"n-hid",img:"g/04-moisture-azul-s"},
+ calma:{n:"Calma",q:"«Cada vez que me afeito, me queda la cara roja.»",d:"Piel sensible o irritada, sobre todo después de afeitarte.",c:"n-cal",img:"g/02-cica-centella-s"},
+ energia:{n:"Cara apagada",q:"«Dormí ocho horas, pero mi cara dice que cuatro.»",d:"Cuando la cara se ve cansada, con vitaminas.",c:"n-vit",img:"g/03-vita-sol-s"},
+ labios:{n:"Labios",q:"«Se me parten los labios apenas refresca.»",d:"Secos o paspados. Discreto, para llevar en el bolsillo.",c:"n-lab",img:"g/06-lip-piedra-s"}
 };
 const P=[
  {id:"drgeo-moist",marca:"Dr. Geo",nom:"Moisture For Men",tipo:"Gel loción hidratante todo en uno · 150 ml",nec:"hidratacion",precio:39900,tag:"Para empezar",
@@ -488,6 +587,16 @@ const P=[
   quien:"Labios secos o paspados. Para el que quiere algo discreto.",
   act:[["Fórmula hidratante","Nutre y protege de la sequedad."],["Color que se adapta","Reacciona con el pH de los labios."]]}
 ];
+// fotos de la galería por producto [archivo, descripción]
+const G={
+ "drgeo-moist":[["04-moisture-azul","Sobre azul, con gotas"],["07-moisture-textura","La textura: gel loción"],["18-moisture-barberia","En la barbería"],["14-duo-neceser","Listo para el viaje"],["10-moisture-balcon-mate","En el balcón, con el mate"]],
+ "hydro":[["01-hydro-agua","Hidratación, con agua"],["24-hydro-ducha","En la ducha"],["09-hydro-repisa-calcareo","Al lado del cepillo de dientes"],["13-hydro-padel","En el bolso del pádel"],["21-scinic-trio-cajas","Con su caja original"]],
+ "drgeo-cica":[["05-drgeocica-piedra","Con hojas de centella"]],
+ "cicas":[["02-cica-centella","Con hojas de centella"],["11-cica-mano-bomba","Una presión en la palma"]],
+ "vita":[["03-vita-sol","Vitaminas, con luz de mañana"],["08-vita-textura","La textura"],["22-vita-ventana","En la ventana"],["15-vita-escritorio","Antes de arrancar el día"]],
+ "lip":[["06-lip-piedra","Abierto: negro en la barra"],["16-lip-bolsillo","Con las llaves y la billetera"],["17-lip-otono","Para cuando refresca"]]
+};
+const TIRA=[["13-hydro-padel","hydro","En el bolso del pádel","Hydro Firming"],["11-cica-mano-bomba","cicas","Una presión y listo","Cica Soothing"],["18-moisture-barberia","drgeo-moist","Después del barbero","Moisture For Men"],["17-lip-otono","lip","Para cuando refresca","Black Lip Balm"],["22-vita-ventana","vita","A la mañana, en la ventana","Vita Tone Up"],["14-duo-neceser","drgeo-moist","En el neceser","Moisture For Men"],["24-hydro-ducha","hydro","Al salir de la ducha","Hydro Firming"],["16-lip-bolsillo","lip","Entra en cualquier bolsillo","Black Lip Balm"]];
 const $=id=>document.getElementById(id);
 const E=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $$=n=>"$"+n.toLocaleString("es-AR");
@@ -496,9 +605,10 @@ window.toast=(t)=>{const el=$("toast");el.textContent=t;el.classList.add("on");c
 const agregar=(id,q=1)=>{nc+=q;$("nc").textContent=nc;const p=P.find(x=>x.id===id);toast(`Agregaste ${p.nom} al carrito`)};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(b){e.preventDefault();agregar(b.dataset.add)}});
 
-const card=p=>`<a class="card" href="#p/${p.id}"><div class="ph"><img src="img/${p.id}.jpg" alt="${E(p.marca+" "+p.nom)}" loading="lazy">${p.tag?`<span class="tg">${E(p.tag)}</span>`:""}</div><span class="mini">${E(p.marca)}</span><h3>${E(p.nom)}</h3><p>${E(p.uno)}</p><div class="pr"><b>${$$(p.precio)}</b><span>${$$(Math.round(p.precio*.9))} con transferencia</span></div><button class="add" data-add="${p.id}">Agregar</button></a>`;
+const card=p=>`<a class="card" href="#p/${p.id}"><div class="ph"><img src="img/${p.id}.jpg" alt="${E(p.marca+" "+p.nom)}" loading="lazy">${G[p.id]?`<img class="alt" src="img/g/${G[p.id][0][0]}-s.jpg" alt="" loading="lazy">`:""}${p.tag?`<span class="tg">${E(p.tag)}</span>`:""}</div><span class="mini">${E(p.marca)}</span><h3>${E(p.nom)}</h3><p>${E(p.uno)}</p><div class="pr"><b>${$$(p.precio)}</b><span>${$$(Math.round(p.precio*.9))} con transferencia</span></div><button class="add" data-add="${p.id}">Agregar</button></a>`;
 
 $("nec").innerHTML=Object.entries(NEC).map(([k,n])=>`<a href="#productos/${k}" class="${n.c}"><div><span class="mini"><b>${E(n.n)}</b> · ${P.filter(p=>p.nec===k).length} ${P.filter(p=>p.nec===k).length>1?"productos":"producto"}</span><h3>${E(n.q)}</h3></div><img src="img/${n.img}.jpg" alt=""><span class="go">Ver →</span></a>`).join("");
+$("tira").innerHTML=TIRA.map(([f,id,t,n])=>`<a href="#p/${id}"><figure><img src="img/g/${f}-s.jpg" alt="${E(t)}: ${E(n)}" loading="lazy"><figcaption><b>${E(t)}</b><span>${E(n)} →</span></figcaption></figure></a>`).join("");
 $("dest").innerHTML=["drgeo-moist","drgeo-cica","vita","hydro","cicas","lip"].map(i=>card(P.find(p=>p.id===i))).join("");
 
 const catalogo=f=>{
@@ -513,10 +623,10 @@ const catalogo=f=>{
 const ficha=id=>{
  const p=P.find(x=>x.id===id)||P[0],n=NEC[p.nec];
  $("fmiga").innerHTML=`<a href="#inicio" style="text-decoration:none">Inicio</a> · <a href="#productos/${p.nec}" style="text-decoration:none">${E(n.n)}</a> · ${E(p.nom)}`;
- const vistas=[["img",""],["Dorso",""],["Textura",""],["En la mano",""]];
- $("fth").innerHTML=vistas.map((v,i)=>i===0?`<button aria-current="true" aria-label="Frente"><img src="img/${p.id}.jpg" alt=""></button>`:`<button class="ph" data-v="${v[0]}" aria-label="${v[0]}">${v[0]}<br>(próxima foto)</button>`).join("");
- const big=$("fbig");big.innerHTML=`<img src="img/${p.id}.jpg" alt="${E(p.marca+" "+p.nom)}">`;
- $("fth").querySelectorAll("button").forEach((b,i)=>b.onclick=()=>{$("fth").querySelectorAll("button").forEach(x=>x.removeAttribute("aria-current"));b.setAttribute("aria-current","true");big.innerHTML=i===0?`<img src="img/${p.id}.jpg" alt="${E(p.marca+" "+p.nom)}">`:`<div class="vacia">Foto de «${E(b.dataset.v)}»: la generamos con IA a partir del producto real.</div>`});
+ const fotos=[[p.id+"",p.marca+" "+p.nom,"img/"+p.id+".jpg"],...(G[p.id]||[]).map(([f,d])=>[f,d,"img/g/"+f+".jpg"])];
+ $("fth").innerHTML=fotos.map((f,i)=>`<button ${i===0?'aria-current="true"':""} aria-label="${E(f[1])}"><img src="${f[2].replace(/\.jpg$/,i?"-s.jpg":".jpg")}" alt=""></button>`).join("");
+ const big=$("fbig");const muestra=i=>{big.innerHTML=`<img src="${fotos[i][2]}" alt="${E(fotos[i][1])}">`};muestra(0);
+ $("fth").querySelectorAll("button").forEach((b,i)=>b.onclick=()=>{$("fth").querySelectorAll("button").forEach(x=>x.removeAttribute("aria-current"));b.setAttribute("aria-current","true");muestra(i)});
  let q=1;
  $("fdat").innerHTML=`<span class="mini">${E(p.marca)} · ${E(n.n)}</span><h1>${E(p.nom)}</h1><p class="tipo">${E(p.tipo)}</p><p class="uno">${E(p.uno)}</p>
  <div class="precio"><b>${$$(p.precio)}</b><span>3 cuotas sin interés de ${$$(Math.round(p.precio/3))}</span><span class="tr">${$$(Math.round(p.precio*.9))} pagando con transferencia</span></div>
@@ -548,6 +658,16 @@ const ir=()=>{
 };
 addEventListener("hashchange",ir);ir();
 $("burger").onclick=()=>{const on=$("menum").classList.toggle("on");$("burger").setAttribute("aria-expanded",String(on))};
+// carrusel
+{const sl=[...document.querySelectorAll("#slides .slide")];let k=0,t;
+ $("sldots").innerHTML=sl.map((_,i)=>`<button aria-label="Ir a la imagen ${i+1}" aria-current="${i===0}"></button>`).join("");
+ const dots=[...$("sldots").children];
+ const ir2=i=>{k=(i+sl.length)%sl.length;sl.forEach((s,j)=>{s.classList.toggle("on",j===k);s.setAttribute("aria-hidden",String(j!==k));s.querySelectorAll("a").forEach(a=>a.tabIndex=j===k?0:-1)});dots.forEach((d,j)=>d.setAttribute("aria-current",String(j===k)))};
+ const auto=()=>{clearInterval(t);if(!matchMedia("(prefers-reduced-motion:reduce)").matches)t=setInterval(()=>ir2(k+1),6500)};
+ dots.forEach((d,i)=>d.onclick=()=>{ir2(i);auto()});$("slprev").onclick=()=>{ir2(k-1);auto()};$("slnext").onclick=()=>{ir2(k+1);auto()};
+ const box=document.querySelector(".slider");box.addEventListener("mouseenter",()=>clearInterval(t));box.addEventListener("mouseleave",auto);box.addEventListener("focusin",()=>clearInterval(t));
+ let x0=null;box.addEventListener("touchstart",e=>x0=e.touches[0].clientX,{passive:true});box.addEventListener("touchend",e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){ir2(k+(dx<0?1:-1));auto()}x0=null});
+ ir2(0);auto();}
 $("secc").onclick=e=>{const on=document.body.classList.toggle("secciones");e.currentTarget.setAttribute("aria-pressed",String(on));e.currentTarget.textContent=on?"Ocultar secciones":"Ver secciones de Ipanema"};
 }
 </script>

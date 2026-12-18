@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Urskin · Galería de producto</title>
+<link rel="icon" href="../propuesta/img/iso-verde.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--az:#111a39;--crema:#f7f4ec;--sat:#303ccb;--cel:#b0c2fd;--gris:#e3e9ec;--ver:#d5ff96;--soft:#555b6e;--line:#dcdcd4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--crema);color:#111;font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--sat);outline-offset:3px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+header{background:var(--az);color:var(--crema);padding:clamp(36px,5vw,64px) 0 clamp(28px,4vw,44px);background-image:radial-gradient(circle,rgba(176,194,253,.16) 1.6px,transparent 2px);background-size:26px 26px}
+.volver{color:inherit;opacity:.8;font-size:14px;text-decoration:none}
+.volver:hover{opacity:1}
+.mini{font:600 12px/1.2 Manrope,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--cel);display:block;margin-top:26px}
+h1{font-size:clamp(38px,5.4vw,72px);font-weight:600;letter-spacing:-.03em;line-height:1.02;margin:12px 0 0}
+header p{max-width:62ch;color:#dfe3ee;margin:16px 0 0;font-size:17px}
+.fil{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.fil button{border:1.5px solid rgba(247,244,236,.4);border-radius:99px;padding:10px 18px;font-weight:600;font-size:14.5px;min-height:44px}
+.fil button[aria-pressed=true]{background:var(--crema);color:var(--az);border-color:var(--crema)}
+.fil button span{opacity:.6;font-weight:500;margin-left:4px}
+main{padding:clamp(28px,4vw,48px) 0 80px}
+.grid{columns:3 320px;column-gap:16px}
+.ft{break-inside:avoid;margin:0 0 16px;position:relative;border-radius:20px;overflow:hidden;background:#e9e4d8;display:block;width:100%;padding:0;text-align:left}
+.ft img{width:100%;display:block;transition:transform .5s}
+.ft:hover img{transform:scale(1.03)}
+.ft figcaption{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(17,26,57,.8);backdrop-filter:blur(6px);color:var(--crema);border-radius:14px;padding:9px 13px;font-size:13.5px;line-height:1.35;opacity:0;transform:translateY(6px);transition:.25s}
+.ft:hover figcaption,.ft:focus-visible figcaption{opacity:1;transform:none}
+.ft figcaption b{display:block;font-size:14.5px}
+.ft figcaption span{color:var(--cel);font-size:12.5px}
+@media(hover:none){.ft figcaption{opacity:1;transform:none}}
+.nota{margin-top:30px;color:var(--soft);font-size:14.5px;max-width:70ch;border-left:3px solid var(--ver);padding-left:14px}
+dialog{border:0;padding:0;background:transparent;max-width:min(94vw,1400px);max-height:94vh}
+dialog::backdrop{background:rgba(11,20,48,.92)}
+dialog img{max-width:min(94vw,1400px);max-height:84vh;display:block;border-radius:14px;margin:0 auto}
+.lb{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--crema);margin-top:12px}
+.lb p{margin:0;font-size:15px}.lb p span{color:var(--cel)}
+.lb div{display:flex;gap:8px}
+.lb button{width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(247,244,236,.45);color:var(--crema);display:grid;place-items:center;font-size:20px}
+.lb a{color:var(--ver);font-weight:600;font-size:14px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="volver" href="https://salva-luca.github.io/urskin-tablero/">← Tablero de Urskin</a>
+<span class="mini">Galería de producto · 18/12</span>
+<h1>Los 6 productos, en la vida real.</h1>
+<p>Fotos hechas con IA a partir del producto real: el envase, los textos y los colores salen de las fotos que sacamos (Kit de SKU). Estudio, textura y situaciones de uso, con escenas de acá. Tocá una foto para verla grande.</p>
+<div class="fil" id="fil" role="group" aria-label="Filtrar por producto"></div>
+</div></header>
+<main><div class="wrap">
+<div class="grid" id="grid"></div>
+<p class="nota">Todas las fotos se revisaron contra el envase real (texto, tipografía, colores, tapa y proporción). Las que cambiaban algo se descartaron. Las del Dr. Geo Cica Calming y las de personas son las que más cuesta: hay pocas y se suman en la próxima tanda.</p>
+</div></main>
+<dialog id="dlg" aria-label="Foto ampliada"><img id="dimg" alt=""><div class="lb"><p id="dtx"></p><div><button id="dprev" aria-label="Anterior">‹</button><button id="dnext" aria-label="Siguiente">›</button><button id="dcerrar" aria-label="Cerrar">×</button></div></div></dialog>
+<script>
+{
+const PR={moist:"Dr. Geo Moisture For Men",cicadg:"Dr. Geo Cica Calming For Men",hydro:"SCINIC Hydro Firming",cica:"SCINIC Cica Soothing",vita:"SCINIC Vita Tone Up",lip:"SCINIC Black Lip Balm"};
+// [archivo, producto(s), título, tipo]
+const F=[
+["01-hydro-agua",["hydro"],"Hidratación, con agua","Estudio"],
+["02-cica-centella",["cica"],"Con hojas de centella","Estudio"],
+["03-vita-sol",["vita"],"Vitaminas, con luz de mañana","Estudio"],
+["04-moisture-azul",["moist"],"Sobre azul, con gotas","Estudio"],
+["05-drgeocica-piedra",["cicadg"],"Sobre pizarra, con centella","Estudio"],
+["06-lip-piedra",["lip"],"Abierto: negro en la barra","Estudio"],
+["07-moisture-textura",["moist"],"La textura: gel loción","Textura"],
+["08-vita-textura",["vita"],"La textura, en el dedo","Textura"],
+["09-hydro-repisa-calcareo",["hydro"],"Al lado del cepillo de dientes","En uso"],
+["10-moisture-balcon-mate",["moist"],"En el balcón, con el mate","En uso"],
+["11-cica-mano-bomba",["cica"],"Una presión en la palma","En uso"],
+["13-hydro-padel",["hydro"],"En el bolso del pádel","En uso"],
+["14-duo-neceser",["moist"],"Listo para el viaje","En uso"],
+["15-vita-escritorio",["vita"],"Antes de arrancar el día","En uso"],
+["16-lip-bolsillo",["lip"],"Con las llaves y la billetera","En uso"],
+["17-lip-otono",["lip"],"Para cuando refresca","En uso"],
+["18-moisture-barberia",["moist"],"En la barbería","En uso"],
+["21-scinic-trio-cajas",["hydro"],"Con su caja original","Estudio"],
+["22-vita-ventana",["vita"],"En la ventana","En uso"],
+["24-hydro-ducha",["hydro"],"Al salir de la ducha","En uso"]
+];
+const $=id=>document.getElementById(id);
+const E=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const src=(f,s)=>"../propuesta/img/g/"+f+(s?"-s":"")+".jpg";
+let filtro="",vis=[],cur=0;
+const pinta=()=>{
+ vis=F.filter(x=>!filtro||x[1].includes(filtro));
+ $("grid").innerHTML=vis.map((x,i)=>`<button class="ft" data-i="${i}" aria-label="Ver grande: ${E(x[2])}"><img src="${src(x[0],1)}" alt="${E(PR[x[1][0]]+": "+x[2])}" loading="lazy"><figcaption><b>${E(x[2])}</b><span>${E(x[1].map(p=>PR[p]).join(" + "))} · ${E(x[3])}</span></figcaption></button>`).join("");
+ $("grid").querySelectorAll(".ft").forEach(b=>b.onclick=()=>abre(+b.dataset.i));
+ $("fil").innerHTML=[["","Todos",F.length],...Object.entries(PR).map(([k,v])=>[k,v,F.filter(x=>x[1].includes(k)).length])].map(([k,t,n])=>`<button aria-pressed="${filtro===k}" data-f="${k}">${E(t)}<span>${n}</span></button>`).join("");
+ $("fil").querySelectorAll("button").forEach(b=>b.onclick=()=>{filtro=b.dataset.f;pinta()});
+};
+const muestra=()=>{const x=vis[cur];$("dimg").src=src(x[0]);$("dimg").alt=x[2];$("dtx").innerHTML=`<b>${E(x[2])}</b> · <span>${E(x[1].map(p=>PR[p]).join(" + "))}</span> · <a href="${src(x[0])}" download>Descargar</a>`};
+const abre=i=>{cur=i;muestra();$("dlg").showModal()};
+$("dprev").onclick=()=>{cur=(cur-1+vis.length)%vis.length;muestra()};
+$("dnext").onclick=()=>{cur=(cur+1)%vis.length;muestra()};
+$("dcerrar").onclick=()=>$("dlg").close();
+$("dlg").addEventListener("click",e=>{if(e.target===$("dlg"))$("dlg").close()});
+addEventListener("keydown",e=>{if(!$("dlg").open)return;if(e.key==="ArrowRight")$("dnext").click();if(e.key==="ArrowLeft")$("dprev").click()});
+pinta();
+}
+</script>
+</body>
+</html>

@@ -6,12 +6,21 @@ window.URS = {
   desde: "2026-12-14",
   hasta: "2027-01-24",
   links: {
+    tienda: "https://salva-luca.github.io/urskin-tablero/propuesta/",
+    galeria: "https://salva-luca.github.io/urskin-tablero/galeria/",
+    kit: "https://salva-luca.github.io/urskin-tablero/kit/",
     trello: "https://trello.com/b/b0aOf9XV/urskin-puesta-en-marcha-t1",
-    maqueta: "https://salva-luca.github.io/urskin-tablero/propuesta/",
     carpeta: "Dropbox › Claude Code › Urskin"
   },
 
-  resumen: "Rutinas de cuidado coreanas para hombres, en Tienda Nube con pauta en Meta. Estuvo frenado un mes esperando la mercadería; se reactivó el 16/12. Ahora: fotos de producto, tienda, arquitectura de campaña y anuncios. Tarjeta, dominio y redes quedan en pausa.",
+  // lo que se le muestra al cliente y lo que usamos de referencia
+  verlo: [
+    { t: "La tienda", d: "Propuesta navegable sobre el diseño de Ale: inicio con carrusel, catálogo por necesidad y ficha con fotos. En compu y celular.", link: "tienda", img: "propuesta/img/g/09-hydro-repisa-calcareo-s.jpg", cta: "Abrir la tienda" },
+    { t: "Galería de producto", d: "20 fotos con IA de los 6 productos: estudio, textura y en uso, con escenas de acá. Revisadas contra el envase real.", link: "galeria", img: "propuesta/img/g/13-hydro-padel-s.jpg", cta: "Ver la galería" },
+    { t: "Kit de SKU", d: "Los 6 productos tal cual son: vistas reales, escala, colores y texto exacto. Es la referencia de toda pieza con IA. Uso interno.", link: "kit", img: "kit/img/escala.jpg", cta: "Ver el kit" }
+  ],
+
+  resumen: "Cosmética coreana para hombres en Tienda Nube, con pauta en Meta. Se reactivó el 16/12 con la mercadería en mano. Hoy (18/12) le mostramos al cliente la tienda y la galería de producto; después vienen las fichas, la carga en Tienda Nube y los anuncios. Tarjeta, dominio y redes siguen en pausa.",
 
   hitos: [
     { f: "2026-12-18", t: "Reunión con el cliente" },
@@ -24,16 +33,16 @@ window.URS = {
   // piezas: [hechas, total, "nombre"]
   frentes: [
     { id: "fotos", titulo: "Fotos de producto", estado: "en curso", quien: "Ale (fotos) · Salva (renders)",
-      que: "Fotos de referencia sacadas (17/12). Prioridad 1: renders de catálogo con el envase exacto (frente, dorso, textura y en la mano).",
-      piezas: [6, 6, "SKU fotografiados"],
-      barras: [{ d: "2026-12-16", h: "2026-12-17", t: "Fotos" }, { d: "2026-12-18", h: "2026-12-22", t: "Renders" }] },
+      que: "Kit de SKU hecho (vistas reales, escala y texto exacto) y galería de 20 fotos con IA aprobadas (18/12). Falta: más fotos del Dr. Geo Cica Calming en uso y las fotos con personas (con OK).",
+      piezas: [20, 24, "fotos de galería"],
+      barras: [{ d: "2026-12-16", h: "2026-12-18", t: "Kit y galería" }, { d: "2026-12-21", h: "2026-12-22", t: "Tanda 2" }] },
     { id: "tienda", titulo: "Tienda Nube", estado: "en curso", quien: "Salva (diseño con Ale)",
-      que: "Diseño de Ale sobre Ipanema recibido (17/12) y pasado a la propuesta navegable. Sigue: la ficha de producto y la implementación en el subdominio de prueba.",
-      barras: [{ d: "2026-12-16", h: "2026-12-16", t: "Estructura" }, { d: "2026-12-17", h: "2026-12-17", t: "Diseño" }, { d: "2026-12-18", h: "2026-12-30", t: "Implementación" }] },
+      que: "Propuesta v3 (18/12) sobre el diseño de Ale: carrusel de 3, fotos de la galería en categorías, tarjetas, fichas y «En la vida real». Sigue: ajustes de la reunión y carga en Tienda Nube.",
+      barras: [{ d: "2026-12-16", h: "2026-12-18", t: "Diseño" }, { d: "2026-12-19", h: "2026-12-30", t: "Implementación" }] },
     { id: "fichas", titulo: "Fichas de producto", estado: "próximo", quien: "Salva",
       que: "Nombre, para qué sirve en una línea, cómo se usa, para quién y qué tiene. Sale de la tienda de Asia Oriental y de lo que dice el envase: el cliente no las va a validar, así que no se inventa nada.",
       piezas: [0, 6, "fichas"],
-      barras: [{ d: "2026-12-19", h: "2026-12-22", t: "Fichas" }] },
+      barras: [{ d: "2026-12-21", h: "2026-12-22", t: "Fichas" }] },
     { id: "arquitectura", titulo: "Arquitectura de campaña", estado: "en curso", quien: "Salva",
       que: "1 campaña de ventas, 1 conjunto amplio, 6 anuncios de lanzamiento. Pixel, catálogo y UTMs antes de prender.",
       barras: [{ d: "2026-12-16", h: "2026-12-16", t: "Borrador" }, { d: "2027-01-04", h: "2027-01-06", t: "Pixel y catálogo" }] },
@@ -52,7 +61,7 @@ window.URS = {
 
   hecho: [
     { t: "Propuesta aprobada", f: "2026-09-30" },
-    { t: "Nombre de marca: Urskin (antes Dermiko)", f: "2026-11-02" },
+    { t: "Nombre de marca: Urskin", f: "2026-11-02" },
     { t: "Gmail urskinargentina@gmail.com", f: "2026-11-02" },
     { t: "Tienda Nube «Urskin» creada, Salva administrador", f: "2026-11-02" },
     { t: "Portfolio de Meta «Urskin», Salva con control total", f: "2026-11-02" },
@@ -62,71 +71,47 @@ window.URS = {
     { t: "Estructura de la tienda y maqueta de home y ficha", f: "2026-12-16" },
     { t: "Arquitectura de campaña (borrador)", f: "2026-12-16" },
     { t: "Ángulos, copys y guiones con auditoría de Meta (borrador)", f: "2026-12-16" },
-    { t: "Propuesta de diseño de la tienda (inicio, catálogo y ficha) y fotos de frente de los 6 productos con IA", f: "2026-12-16" },
+    { t: "Primera propuesta de la tienda (inicio, catálogo y ficha)", f: "2026-12-16" },
     { t: "Fotos de referencia de los 6 productos", f: "2026-12-17" },
-    { t: "Brandbook corregido (sin «Dermiko»)", f: "2026-12-17" },
+    { t: "Brandbook corregido", f: "2026-12-17" },
     { t: "Diseño de la tienda de Ale (Web-Base) aplicado a la propuesta", f: "2026-12-17" },
     { t: "Anuncios, estáticos y videos sin «3 pasos», con tono más comercial", f: "2026-12-18" },
     { t: "Kit de SKU: los 6 productos con vistas reales, escala, colores, texto exacto y errores de la IA", f: "2026-12-18" },
+    { t: "Galería de producto: 20 fotos con IA, revisadas contra el envase real", f: "2026-12-18" },
+    { t: "Tienda v3: carrusel, fotos en uso, ficha con galería, más aire y contraste", f: "2026-12-18" },
     { t: "Datos provisorios de los 6 SKU (de la tienda de Asia): 2 Dr. Geo, 3 SCINIC todo en uno y 1 bálsamo SCINIC", f: "2026-12-16" }
   ],
 
-  // Pedido de piezas a Ale para la tienda (diseño Ipanema). quien: "Ale" o "Salva". estado: "pendiente", "en curso", "entregado", "aprobado"
-  pedido: {
-    fecha: "2026-12-21",
-    propuesta: "https://salva-luca.github.io/urskin-tablero/propuesta/",
-    intro: "✅ Ale entregó el diseño de la tienda (Web-Base, 17/12) y ya está aplicado a la propuesta. Lo que sigue abierto de esta lista son las piezas sueltas. Antes: para avanzar más rápido, Salva armó la propuesta completa de la tienda sobre el brandbook: inicio, catálogo y ficha, en compu y celular, con las fotos de los productos reales hechas con IA. Lo que queda para Ale es revisarla y ajustarla, y sumar las piezas de identidad. Ipanema no tiene medidas fijas (se adapta a la proporción de cada imagen), así que las fijamos nosotros.",
-    reglas: [
-      "La propuesta se ve en el link de arriba. El botón «Ver secciones de Ipanema» muestra a qué sección de Tienda Nube corresponde cada bloque.",
-      "Sin texto dentro de las imágenes del carrusel y los banners: título, bajada y botón los carga Ipanema.",
-      "El producto es el real, exacto: Dr. Geo y SCINIC con su envase. El packaging Urskin del brandbook no aparece en la tienda.",
-      "Se organiza por necesidad (hidratación, calma, cara apagada, labios), no por pasos: los productos son todo en uno.",
-      "JPG (o PNG si tiene transparencia), sRGB, de menos de 500 KB. Íconos y logo en SVG. Nombre de archivo = código de la pieza.",
-      "Lo que entregue Ale va a Dropbox › Claude Code › Urskin › 04 Tienda › diseño › de Ale."
-    ],
-    grupos: [
-      { g: "Revisión", items: [
-        { id: "A00", estado: "entregado", p: "Revisar y ajustar la propuesta", d: "Ver la propuesta en compu y celular y marcar qué cambiar (colores, jerarquías, fotos, textos). Salva aplica los cambios.", compu: "1440 de ancho", cel: "390 de ancho", f: "Comentarios o Figma", quien: "Ale" }
-      ]},
-      { g: "Identidad", items: [
-        { id: "A01", p: "Logo del encabezado", d: "Versión crema para el encabezado azul oscuro (ya está en la propuesta) y versión azul para los mails de la tienda. Confirmar que es la definitiva.", compu: "SVG + PNG de 600 × 200", cel: "El mismo", f: "SVG y PNG transparente", quien: "Ale" },
-        { id: "A02", p: "Favicon", d: "El isologo, que se lea a 16 px en la pestaña del navegador.", compu: "512 × 512", cel: "—", f: "PNG", quien: "Ale" },
-        { id: "A03", p: "Imagen para compartir", d: "La que aparece cuando se comparte el link por WhatsApp o redes.", compu: "1200 × 630", cel: "—", f: "JPG", quien: "Ale" }
-      ]},
-      { g: "Página de inicio", items: [
-        { id: "A04", p: "Imagen del carrusel principal", d: "En la propuesta es una composición con 3 productos sobre azul con trama. Salva la exporta como imagen; Ale aprueba o propone otra (por ejemplo, retrato de un hombre de 35 a 50).", compu: "1920 × 800", cel: "1080 × 1350", f: "JPG", quien: "Salva" },
-        { id: "A05", p: "Banners de las 4 necesidades", d: "Hidratación · Calma · Cara apagada · Labios, cada uno con su color de la paleta y su producto.", compu: "1080 × 1080", cel: "La misma", f: "JPG", quien: "Salva" },
-        { id: "A06", p: "Fondo de la frase de cierre", d: "Azul oscuro con la trama de poros y caracteres coreanos de acento.", compu: "1920 × 700", cel: "1080 × 1350", f: "JPG", quien: "Salva" },
-        { id: "A07", p: "Íconos de la propuesta (4)", d: "Ya se usan los del brandbook: cabeza con +, dosificador, símbolo masculino, frasco con hoja. Ale confirma o cambia.", compu: "SVG", cel: "El mismo", f: "SVG", quien: "Ale" }
-      ]},
-      { g: "Productos", items: [
-        { id: "A11", p: "Fotos de catálogo de los 6 productos", d: "El frente ya está hecho con IA (en la propuesta). Faltan dorso, textura y en la mano. Ale aprueba la dirección de arte.", compu: "1500 × 1500", cel: "La misma", f: "JPG", quien: "Salva" },
-        { id: "A12", p: "Cabecera de cada categoría", d: "Opcional: en la propuesta es un bloque azul con título, sin imagen.", compu: "1920 × 500", cel: "1080 × 600", f: "JPG", quien: "Salva" }
-      ]},
-      { g: "Páginas", items: [
-        { id: "A13", p: "Imagen de «Nosotros»", d: "Acompaña el punto de partida y la misión. Puede ser foto con tratamiento risográfico del brandbook.", compu: "1920 × 700", cel: "1080 × 1080", f: "JPG", quien: "Ale" },
-        { id: "A15", p: "Pop-up de bienvenida", d: "Solo si damos descuento en la primera compra o por suscribirse (a definir).", compu: "800 × 800", cel: "El mismo", f: "JPG", quien: "Ale" }
-      ]}
-    ],
-    implementacion: [
-      "Configuro Ipanema: colores, tipografías, encabezado, pie y botones según el brandbook.",
-      "Armo las secciones de la home en el orden del diseño de Ale y cargo cada imagen en su versión compu y celular.",
-      "Cargo los 6 productos con sus fotos, textos, precio, stock y categorías.",
-      "Armo las páginas, las preguntas frecuentes, el botón de arrepentimiento y el link a Defensa del Consumidor.",
-      "Reviso todo en compu y celular con capturas, y se lo paso a Ale para la primera ronda."
-    ]
-  },
+  // Lo que sigue abierto de Ale (el diseño de la tienda ya está entregado y aplicado)
+  ale: [
+    { id: "A01", t: "Confirmar el logo definitivo", d: "Versión crema para el encabezado (ya está) y azul para los mails de la tienda. SVG + PNG." },
+    { id: "A02", t: "Favicon", d: "El isologo, que se lea a 16 px. PNG de 512 × 512." },
+    { id: "A03", t: "Imagen para compartir", d: "La que aparece al mandar el link por WhatsApp. 1200 × 630." },
+    { id: "A04", t: "Revisar la tienda v3 y la galería", d: "Marcar qué cambiar y qué fotos van. Salva aplica los cambios." },
+    { id: "A05", t: "Pop-up de bienvenida", d: "Solo si damos descuento en la primera compra (a definir). 800 × 800." }
+  ],
+  implementacion: [
+    "Configurar Ipanema: colores, tipografías, encabezado, pie y botones.",
+    "Armar las secciones de la home en el orden de la propuesta, con cada imagen en compu y celular.",
+    "Cargar los 6 productos con fotos de la galería, textos, precio, stock y categorías.",
+    "Páginas, preguntas frecuentes, botón de arrepentimiento y Defensa del Consumidor.",
+    "Revisar todo con capturas y pasárselo a Ale para la primera ronda."
+  ],
 
   // lado: "nos" (Salva y Ale) o "cliente"
   proximos: [
-    { t: "Presentar el avance de la tienda y estáticos al cliente", quien: "Ale + Salva", lado: "nos", f: "2026-12-18", estado: "en curso" },
-    { t: "Revisar ángulos, copys y guiones", quien: "Ale + Salva", lado: "nos", f: "2026-12-19" },
-    { t: "Prioridad 1: renders de catálogo con el envase exacto", quien: "Salva", lado: "nos", f: "2026-12-22", estado: "en curso" },
-    { t: "Prioridad 1: ficha de producto (datos de Asia, sin inventar)", quien: "Salva", lado: "nos", f: "2026-12-22" },
-    { t: "Armar categorías, menú y páginas en Tienda Nube", quien: "Salva", lado: "nos", f: "2026-12-23" },
-    { t: "Implementación de la tienda", quien: "Salva", lado: "nos", f: "2026-12-30" },
-    { t: "Medir con regla un Dr. Geo, un SCINIC y el bálsamo; fotos de textura del Dr. Geo Cica e Hydro y del bálsamo aplicado", quien: "Ale + Salva", lado: "nos", f: "2026-12-21" },
+    { t: "Mostrarle al cliente la tienda y la galería", quien: "Ale + Salva", lado: "nos", f: "2026-12-18", estado: "en curso" },
+    { t: "Aplicar los cambios de la reunión en la tienda", quien: "Salva", lado: "nos", f: "2026-12-21" },
+    { t: "Revisar ángulos, copys y guiones", quien: "Ale + Salva", lado: "nos", f: "2026-12-21" },
+    { t: "Medir con regla un Dr. Geo, un SCINIC y el bálsamo; fotos de textura del Dr. Geo Cica e Hydro", quien: "Ale + Salva", lado: "nos", f: "2026-12-21" },
+    { t: "Galería, tanda 2: Dr. Geo Cica en uso y fotos con personas (con OK de Salva)", quien: "Salva", lado: "nos", f: "2026-12-22" },
+    { t: "Fichas de los 6 productos (datos de Asia y del envase, sin inventar)", quien: "Salva", lado: "nos", f: "2026-12-22" },
+    { t: "Categorías, menú y páginas en Tienda Nube", quien: "Salva", lado: "nos", f: "2026-12-23" },
+    { t: "Tienda cargada y revisada", quien: "Salva", lado: "nos", f: "2026-12-30" },
+    { t: "24 estáticos", quien: "Ale", lado: "nos", f: "2027-01-08" },
+    { t: "6 videos IA", quien: "Salva", lado: "nos", f: "2027-01-08" },
     { t: "Nombres finales de los 6 SKU, precio en Urskin y EAN correcto de los Dr. Geo", quien: "Cliente (vía Salva)", lado: "cliente", f: "2026-12-18" },
+    { t: "Logística de envíos: operador, zonas y costo", quien: "Cliente", lado: "cliente", f: "2026-12-23" },
     { t: "Aprobar el monto de pauta mensual", quien: "Cliente", lado: "cliente", f: "2027-01-06" },
     { t: "Aprobar piezas y campaña", quien: "Cliente", lado: "cliente", f: "2027-01-12" }
   ],
@@ -137,13 +122,12 @@ window.URS = {
     { t: "Página de Facebook + Instagram", d: "Los crea Sherman desde el portfolio. Hacen falta antes de lanzar: el anuncio sale desde la página.", por: "Pausa (Salva)" },
     { t: "Cuenta publicitaria «Urskin - Ads»", d: "En ARS y hora de Buenos Aires. Depende de la tarjeta.", por: "Pausa (Salva)" },
     { t: "Perfiles de redes completos", d: "Foto, portada y destacadas de Ale. Depende de la página y el Instagram.", por: "Pausa (Salva)" },
-    { t: "Logística de envíos", d: "Operador, zonas, costo y envío gratis desde qué monto. Despachan desde Barrio Chino.", por: "Cliente" },
     { t: "Pago Nube validado", d: "Selfie con DNI del titular del CUIT. La revisión tarda hasta 3 días hábiles.", por: "Cliente" }
   ],
 
   tienda: {
-    estado: "Propuesta de diseño hecha por Salva sobre el brandbook (inicio, catálogo y ficha, en compu y celular). Ale la revisa; después se arma en Tienda Nube.",
-    menu: ["Productos", "¿Qué te pide tu piel?", "Cómo se usa", "Nosotros", "Preguntas"],
+    estado: "Propuesta v3 (18/12) sobre el diseño de Ale (Web-Base, Ipanema): inicio, catálogo por necesidad y ficha, en compu y celular, con las fotos de la galería. Después de la reunión se carga en Tienda Nube.",
+    menu: ["Productos", "¿Por dónde empiezo?", "Cómo se usa", "Nosotros", "Preguntas"],
     categorias: [
       { n: "Hidratación", d: "Piel seca o tirante · Dr. Geo Moisture y SCINIC Hydro Firming" },
       { n: "Calma", d: "Piel sensible o irritada, post afeitado · Dr. Geo Cica Calming y SCINIC Cica Soothing" },
@@ -152,16 +136,18 @@ window.URS = {
     ],
     home: [
       { s: "Barra de anuncio", c: "Envíos a todo el país · 10% off con transferencia (a confirmar)" },
-      { s: "Carrusel principal (1 slide)", c: "«Que los años te queden bien.» Hombre de 45 a 50 + caracteres coreanos. Botones «¿Por dónde empiezo?» y «Ver productos»" },
-      { s: "Banner de texto + tarjetas", c: "«Si tenés un minuto, tenés una solución»: tónico + esencia + crema en un solo producto. 01 Lavate la cara · 02 Aplicá el producto · 03 Seguí con tu día" },
-      { s: "Banners de categoría (4)", c: "«¿Por dónde empiezo? De cremas, quizás no sabés. De tu cara, sí.» Una frase en primera persona por necesidad: Hidratación · Calma · Cara apagada · Labios" },
-      { s: "Productos destacados", c: "Los 6 productos sobre crema" },
-      { s: "Íconos informativos (4)", c: "«Hicimos la tarea para que no la hagas vos»: En castellano · En un minuto · Sin prejuicios · Desde Corea" },
-      { s: "Imagen + texto a todo el ancho", c: "«Nuestra filosofía»: retrato en risografía con la trama de poros. Botón «Empezá hoy mismo»" },
+      { s: "Carrusel de imágenes (3)", c: "1) «Que los años te queden bien.» con el retrato de Ale. 2) «Una crema y chau.» con el Hydro en un baño con calcáreos. 3) «Cosmética coreana, explicada en castellano.» con el Moisture y un mate" },
+      { s: "Información de envío", c: "Original de Corea · Envíos a todo el país · 10% off por transferencia · Compra protegida" },
+      { s: "Imagen + texto", c: "«Si tenés un minuto, tenés una solución.» Tónico, esencia y crema en un solo producto. 01 Lavate la cara · 02 Aplicá el producto · 03 Seguí con tu día" },
+      { s: "Banners de categoría (4)", c: "«De cremas, quizás no sabés. De tu cara, sí.» Una frase en primera persona por necesidad, con una foto de la galería" },
+      { s: "Productos destacados", c: "Los 6, con foto de estudio; al pasar el mouse, la foto en uso" },
+      { s: "Carrusel con link", c: "«Entra en tu día. No te lo complica.» 8 fotos en uso (pádel, barbería, otoño, ducha) que llevan a su ficha" },
+      { s: "Íconos informativos (4)", c: "«Hicimos la tarea para que no la hagas vos.» En castellano · En un minuto · Sin prejuicios · Desde Corea" },
+      { s: "Imagen + texto a todo el ancho", c: "«Un hombre seguro de sí mismo no pide permiso para cuidarse.» Retrato en risografía fundido con el fondo" },
       { s: "Preguntas frecuentes", c: "Por dónde empiezo, qué es «todo en uno», cuándo se usa, tipo de piel, originales, envíos" },
       { s: "Información de compra", c: "Envíos · medios de pago · compra protegida" }
     ],
-    ficha: ["Marca · necesidad", "Nombre del producto y tipo (ej. «Fluido calmante todo en uno · 150 ml»)", "Para qué sirve, en una línea", "Precio, 3 cuotas y precio con transferencia", "Cómo se usa: 01 · 02 · 03", "Para quién es", "Qué tiene: 2 o 3 activos en palabras simples", "Datos: tamaño, textura, origen, marca", "Combinalo con: los de la misma necesidad", "Fotos: frente, dorso, textura y en la mano, sobre crema"],
+    ficha: ["Marca · necesidad", "Nombre del producto y tipo (ej. «Fluido calmante todo en uno · 150 ml»)", "Para qué sirve, en una línea", "Precio, 3 cuotas y precio con transferencia", "Cómo se usa: 01 · 02 · 03", "Para quién es", "Qué tiene: 2 o 3 activos en palabras simples", "Datos: tamaño, textura, origen, marca", "Combinalo con: los de la misma necesidad", "Fotos: frente de estudio + las de la galería (estudio, textura y en uso)"],
     paginas: ["Cómo se usa", "Envíos y cambios (pendiente)", "Preguntas frecuentes", "Nosotros", "Botón de arrepentimiento y Defensa del Consumidor (obligatorios)"],
     checklist: [
       { t: "Categorías, menú y páginas", ok: false },
