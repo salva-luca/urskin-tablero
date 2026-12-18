@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Urskin · Tablero de la cuenta</title>
-<meta name="claude:search" content="Tablero interno de una cuenta de ecommerce con pauta en Meta: cronograma tipo Gantt, lo hecho, los próximos pasos de cada lado, lo bloqueado, la estructura de la tienda, la arquitectura de campaña, los ángulos, copys y guiones de anuncios con su auditoría de políticas, y la guía de marca. Funciona como un tablero de seguimiento de proyecto con pestañas.">
+<meta name="claude:search" content="Tablero interno de una cuenta de ecommerce con pauta en Meta: cronograma tipo Gantt, lo hecho, los próximos pasos de cada lado, lo bloqueado, la estructura de la tienda, la arquitectura de campaña, los ángulos, copys y guiones de anuncios con su auditoría de políticas. Funciona como un tablero de seguimiento de proyecto con pestañas.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Manrope:wght@300;500;600&display=swap" rel="stylesheet">
 <style>
@@ -318,18 +318,6 @@ details.hist summary{cursor:pointer;font-weight:700;color:var(--sat);padding:10p
 </div></section>
 </main>
 
-<main id="v-marca" hidden>
-<section class="band"><div class="wrap">
-<p class="lbl">Concepto</p><p class="frase" id="m-con" style="margin-top:10px"></p>
-<p class="lbl" style="margin-top:30px">Key talking point</p><p class="frase" id="m-tal" style="margin-top:10px;font-size:clamp(22px,2.8vw,32px)"></p>
-<p class="lbl" style="margin-top:30px">A quién le hablamos</p><p id="m-pub" style="margin-top:8px;max-width:760px;font-size:17px"></p>
-<div class="sino"><div class="colu"><h3>Sí</h3><ul class="lst" id="m-si"></ul></div><div class="colu"><h3>No</h3><ul class="lst" id="m-no"></ul></div></div>
-<p class="lbl" style="margin-top:34px">Colores</p><div class="sw" id="m-sw"></div>
-<p class="soft" style="margin-top:14px">Tipografías: Plus Jakarta Sans (títulos en SemiBold, texto en Regular) y Manrope para detalles y números. Brandbook completo y assets en la carpeta, en brand_assets.</p>
-<p class="lbl" style="margin-top:34px">Para revisar con Ale</p><div id="m-al"></div>
-</div></section>
-</main>
-
 <footer class="band"><div class="wrap" id="pie"></div></footer>
 
 <script src="datos.js"></script>
@@ -353,7 +341,7 @@ $("resumen").textContent=U.resumen;
 $("links").innerHTML=`<a href="${E(U.links.tienda)}">Tienda</a><a href="${E(U.links.galeria)}">Galería</a><a href="${E(U.links.kit)}">Kit de SKU</a><a href="${E(U.links.trello)}">Trello</a><span>Archivos: ${E(U.links.carpeta)}</span>`;
 
 // pestañas
-const TABS=[["resumen","Resumen"],["tienda","Tienda"],["producto","Producto"],["campana","Campaña"],["piezas","Anuncios"],["marca","Marca"]];
+const TABS=[["resumen","Resumen"],["tienda","Tienda"],["producto","Producto"],["campana","Campaña"],["piezas","Anuncios"]];
 $("tabs").innerHTML=TABS.map(([k,n])=>`<button role="tab" id="tb-${k}" aria-controls="v-${k}">${n}</button>`).join("");
 const ver=k=>{if(!TABS.some(t=>t[0]===k))k="resumen";TABS.forEach(([t])=>{$("v-"+t).hidden=t!==k;$("tb-"+t).setAttribute("aria-selected",String(t===k))});if(location.hash!=="#"+k&&(location.hash||k!=="resumen"))history.replaceState(null,"","#"+k)};
 TABS.forEach(([k])=>$("tb-"+k).onclick=()=>ver(k));
@@ -425,14 +413,6 @@ document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{navigator.clipbo
 $("p-mz").innerHTML=`<div></div>`+U.formatos.map(f=>`<div class="hd">${E(f)}</div>`).join("")+U.matriz.map((r,i)=>`<div class="rw"><small>${E(U.angulos[i].id)}</small>${E(U.angulos[i].n)}</div>`+r.map(([id,d])=>`<div class="cel${U.lanzamientoIds.includes(id)?" lz":""}"><b>${E(id.replace("*",""))}</b>${E(d)}</div>`).join("")).join("");
 $("p-vd").innerHTML=U.videos.map(v=>`<article class="an"><div class="h"><b>${E(v.id)} · ${E(angN(v.ang))}</b><span>${v.lanz?'<span class="tag t-en">lanzamiento</span> ':""}<span class="tag t-def">${E(v.estado)}</span></span></div><dl><dt>Gancho</dt><dd>${E(v.g)}</dd><dt>Desarrollo</dt><dd>${E(v.d)}</dd><dt>Cierre</dt><dd>${E(v.c)}</dd></dl></article>`).join("");
 $("p-aud").innerHTML=`<tr><th>Pieza</th><th>Resultado</th><th>Qué se hizo o qué cuidar</th></tr>`+U.auditoria.map(a=>`<tr><td><b>${E(a.p)}</b></td><td><span class="tag r-${E(a.r.split(" ")[0])}">${E(a.r)}</span></td><td>${E(a.n)}</td></tr>`).join("");
-
-// marca
-const M=U.marca;
-$("m-con").textContent=M.concepto;$("m-tal").textContent=M.talking;$("m-pub").textContent=M.publico;
-$("m-si").innerHTML=M.si.map(s=>`<li>${E(s)}</li>`).join("");$("m-no").innerHTML=M.no.map(s=>`<li>${E(s)}</li>`).join("");
-const osc=h=>{const n=parseInt(h.slice(1),16);return((n>>16)*299+((n>>8)&255)*587+(n&255)*114)/1000<140};
-$("m-sw").innerHTML=M.colores.map(c=>`<div style="background:${E(c.h)};color:${osc(c.h)?"#f7f4ec":"#111a39"}"><b>${E(c.n)}</b>${E(c.h)} · ${E(c.u)}</div>`).join("");
-$("m-al").innerHTML=M.alertas.map(a=>`<p class="al">${E(a)}</p>`).join("");
 
 $("pie").textContent=`Urskin · tablero interno de Salva y Ale · actualizado el ${corta(U.actualizado)}`;
 ver(location.hash.slice(1));

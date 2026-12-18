@@ -261,28 +261,5 @@ window.URS = {
     { p: "V04 · Post afeitado", r: "riesgo bajo", n: "No mostrar antes y después ni la piel roja en primer plano." },
     { p: "E03 · Frase", r: "cambiado", n: "«Verte bien con los años que tenés» le adjudicaba una edad al que mira: quedó «llevar bien los años, sean los que sean»." },
     { p: "«5 años menos en la cara» (brandbook)", r: "no usar", n: "Promesa de resultado sin respaldo." }
-  ],
-
-  marca: {
-    concepto: "Que los años te queden bien.",
-    talking: "Un hombre seguro de sí mismo no pide permiso para cuidarse.",
-    publico: "Hombres de 35 a 50, urbanos, activos, que se miran más que antes (videollamadas, fotos, apps) y no saben por dónde empezar. No están buscando una crema.",
-    si: ["«Rutina de cuidado»", "Dolores y beneficios en palabras simples", "Explicar, simplificar, desmitificar, seleccionar", "Postura, sin ser trolls", "El producto real, exacto"],
-    no: ["«Skincare»", "Vocabulario cosmético femenino (glow, mimarse)", "Porcentajes de activos y tecnicismos", "«¿Tenés arrugas?», «Si tenés más de 40…»", "Antes y después, promesas de años menos"],
-    colores: [
-      { n: "Azul oscuro", h: "#111a39", u: "Principal" },
-      { n: "Blanco crema", h: "#f7f4ec", u: "Principal" },
-      { n: "Azul saturado", h: "#303ccb", u: "Acento" },
-      { n: "Celeste", h: "#b0c2fd", u: "Acento suave" },
-      { n: "Gris claro", h: "#e3e9ec", u: "Fondos" },
-      { n: "Gris de texto", h: "#111111", u: "Texto" },
-      { n: "Verde de contraste", h: "#d5ff96", u: "Solo de a poco" }
-    ],
-    alertas: [
-      "Tono más comercial y directo que el brandbook: «simple, una sola crema y chau» (devolución de Ale, 17/12).",
-      "El packaging con marca Urskin es aspiracional: se venden Dr. Geo y SCINIC con su envase.",
-      "«5 años menos en la cara» no va en anuncios.",
-      "Los productos son 5 todo en uno y 1 bálsamo: sin limpiador ni exfoliante. Nada de «3 pasos» de producto; los «3 pasos» del diseño de Ale son de uso (lavate la cara, aplicá, seguí con tu día)."
-    ]
-  }
+  ]
 };
