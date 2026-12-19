@@ -37,7 +37,7 @@ window.URS = {
       piezas: [21, 24, "fotos de galería"],
       barras: [{ d: "2026-12-16", h: "2026-12-18", t: "Kit y galería" }, { d: "2026-12-21", h: "2026-12-22", t: "Tanda 2" }] },
     { id: "tienda", titulo: "Tienda Nube", estado: "en curso", quien: "Salva (diseño con Ale)",
-      que: "Armada en Tienda Nube (18/12) en un borrador del diseño: inicio, 6 productos con fotos y ficha, categorías, menú y páginas. Sigue: OK de Salva para publicar el diseño y primera ronda con Ale.",
+      que: "Online en urskin.com.ar desde el 18/12: inicio, 6 productos con fotos y ficha, categorías, menú y páginas. Sigue: primera ronda con Ale y lo pendiente del cliente (precios, stock, envíos).",
       barras: [{ d: "2026-12-16", h: "2026-12-18", t: "Diseño" }, { d: "2026-12-19", h: "2026-12-30", t: "Implementación" }] },
     { id: "fichas", titulo: "Fichas de producto", estado: "próximo", quien: "Salva",
       que: "Nombre, para qué sirve en una línea, cómo se usa, para quién y qué tiene. Sale de la tienda de Asia Oriental y de lo que dice el envase: el cliente no las va a validar, así que no se inventa nada.",
@@ -106,7 +106,6 @@ window.URS = {
     { t: "Medir con regla un Dr. Geo, un SCINIC y el bálsamo; fotos de textura del Dr. Geo Cica e Hydro", quien: "Ale + Salva", lado: "nos", f: "2026-12-21" },
     { t: "Galería, tanda 2: Dr. Geo Cica en uso y más fotos con personas", quien: "Salva", lado: "nos", f: "2026-12-22" },
     { t: "Fichas de los 6 productos (datos de Asia y del envase, sin inventar)", quien: "Salva", lado: "nos", f: "2026-12-22" },
-    { t: "Publicar el diseño nuevo (hoy está en borrador)", quien: "Salva", lado: "nos", f: "2026-12-21" },
     { t: "Tienda cargada y revisada", quien: "Salva", lado: "nos", f: "2026-12-30" },
     { t: "24 estáticos", quien: "Ale", lado: "nos", f: "2027-01-08" },
     { t: "6 videos IA", quien: "Salva", lado: "nos", f: "2027-01-08" },
@@ -125,7 +124,7 @@ window.URS = {
   ],
 
   tienda: {
-    estado: "Armada en Tienda Nube (18/12) sobre Ipanema, en el borrador «Urskin v1 (propuesta)»: inicio, 6 productos con fotos y ficha, 4 categorías, menú y 3 páginas. El diseño publicado sigue siendo el de demo hasta que se publique el borrador.",
+    estado: "Armada en Tienda Nube (18/12) sobre Ipanema, en el borrador «Urskin v1 (propuesta)»: inicio, 6 productos con fotos y ficha, 4 categorías, menú y 3 páginas. Publicado el 18/12.",
     menu: ["Productos (con las 4 categorías)", "Cómo se usa", "Nosotros", "Preguntas"],
     categorias: [
       { n: "Hidratación", d: "Piel seca o tirante · Dr. Geo Moisture y SCINIC Hydro Firming" },
@@ -151,7 +150,7 @@ window.URS = {
     checklist: [
       { t: "Categorías, menú y páginas", ok: true },
       { t: "Colores y tipografías de la marca en Ipanema", ok: true },
-      { t: "Diseño de Ale implementado (en borrador, falta publicar)", ok: false },
+      { t: "Diseño de Ale implementado y publicado", ok: true },
       { t: "6 productos con ficha, fotos, precio y stock (precio y stock a confirmar)", ok: true },
       { t: "Medios de pago y checkout probado", ok: false },
       { t: "Envíos configurados", ok: false },
